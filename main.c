@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:53:50 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/14 16:07:33 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:19:36 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,6 @@ int	main(void)
 	head = &node1;
 	ft_dlstadd_back(head, node2);
 	ft_dlstadd_back(head, node3);
+
+	ft_printdlist(head);
 }
