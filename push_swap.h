@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 15:40:54 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:01:11 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,15 @@
 
 # define PUSH_SWAP_H
 
-typedef struct s_list
+typedef struct s_dlist
 {
 	void			*content;
-	struct s_list	*prev;
-	struct s_list	*next;
+	struct s_dlist	*prev;
+	struct s_dlist	*next;
 }					t_dlist;
+
+void	ft_dlstadd_back(t_dlist **lst, t_dlist *new);
+t_dlist	*ft_dlstlast(t_dlist *lst);
+t_dlist	*ft_dlstnew(void *content);
 
 #endif

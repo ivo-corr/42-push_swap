@@ -3,14 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 11:52:33 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/14 15:54:40 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "push_swap.h"
 
 int	ft_error(void)

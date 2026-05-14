@@ -3,14 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 15:29:06 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/14 15:54:35 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
 void sa(t_list **stack_a);

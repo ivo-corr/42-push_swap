@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   disorder_metric.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:48:56 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 11:00:57 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/14 15:54:27 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
 float ft_disorder(t_list **stack_a)
 {}

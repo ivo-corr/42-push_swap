@@ -6,13 +6,13 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:33:14 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/14 15:39:48 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:12:05 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_dlist	*ft_lstnew(void *content)
+t_dlist	*ft_dlstnew(void *content)
 {
 	t_dlist	*node;
 
@@ -26,18 +26,18 @@ t_dlist	*ft_lstnew(void *content)
 }
 
 
-void	ft_lstadd_back(t_dlist **lst, t_dlist *new)
+void	ft_dlstadd_back(t_dlist **lst, t_dlist *new)
 {
 	if (*lst == NULL)
 		*lst = new;
 	else
 	{
-		new->prev = ft_lstlast(*lst);
-		ft_lstlast(*lst)->next = new;
+		new->prev = ft_dlstlast(*lst);
+		ft_dlstlast(*lst)->next = new;
 	}
 }
 
-t_dlist	*ft_lstlast(t_dlist *lst)
+t_dlist	*ft_dlstlast(t_dlist *lst)
 {
 	t_dlist	*node;
 
@@ -48,4 +48,8 @@ t_dlist	*ft_lstlast(t_dlist *lst)
 			node = node->next;
 	}
 	return (node);
+}
+t_dlist	*ft_printdlist(t_dlist *lst)
+{
+	
 }

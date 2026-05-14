@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_algos.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 15:22:36 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/14 15:55:00 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
 void ft_simple(t_list **stack_a, int bench){}
 void ft_medium(t_list **stack_a, int bench){}
