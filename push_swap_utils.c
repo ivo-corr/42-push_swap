@@ -3,29 +3,78 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 15:54:40 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/15 17:37:46 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_error(void)
+void	ft_error(void)
 {
 	write(1, "Error\n", 7);
 	// return (0); Think about freeing everything allocated first. Maybe exit instead of return.
 }
 
-ft_duplicate_check(t_list **stack_a, int *nbr)
+void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
 {
+	t_dlist	*i;
 	
+	i = *stack_a;
+	while (i)
+	{
+		if (*(int *)(i->content) == *nbr)
+		{
+			ft_error();
+			ft_dlstclear(stack_a, free);
+			exit (1);
+		}
+		i = i->next;
+	}
 }
 
-int ft_integer_check(char *str)
+static long long ft_atoi_LL(char *nptr)
 {
-// no whitespaces,  no multiple + or -, must be between MIN_INT and MIN_MAX.
-// maybe we need custom atoi to terminate program when given over INT_MAX or INT_MIN
+	long long	nbr;
+	int	i;
+	int	minus;
+
+	minus = 1;
+	nbr = 0;
+	i = 0;
+	if (nptr[i] == '-')
+	{
+		minus = -1;
+		i++;
+	}
+	else if (nptr[i] == '+')
+		i++;
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+	{
+		nbr = nbr * 10 + (nptr[i] - '0');
+		i++;
+	}
+	return (minus * nbr);
 }
 
+int ft_integer_check(char *nptr)
+{
+	long long nbr;
+	int	i;
+
+	i = 0;
+	if (*nptr != '0' && ft_atoi(nptr) == 0)
+		return (0);
+	while (nptr[i])
+	{
+		if (!ft_isdigit(nptr[i]) && nptr[i] != '-' && nptr[i] != '+')
+			return (0);	
+		i++;
+	}
+	nbr = ft_atoi_LL(nptr);
+	if (nbr > INT_MAX && nbr < INT_MIN)
+		return (0);
+	return (1);
+}

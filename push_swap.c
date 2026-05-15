@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 15:54:48 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/15 17:55:09 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,27 +34,30 @@ static int	ft_strategy_recognition(char *argv)
 		return (0);
 }
 
-void	populate_stack(char **argv, int i, int strategy, int bench)
+static void	populate_stack(char **argv, int i, int strategy, int bench)
 {
-	int		*nbr;
+	int		nbr;
 	float	disorder;
-	t_list	**stack_a;
-	t_list	*last;
+	t_dlist	**stack_a;
+	t_dlist	*last;
 
+	stack_a = malloc(sizeof(t_dlist));
 	*stack_a = NULL;
 	while (argv[i])
 	{
 		if (!ft_integer_check(argv[i]))
 			return (ft_error());
-		*nbr = ft_atoi(argv[i]);
-		ft_duplicate_check(stack_a, nbr);
-		ft_lstadd_back(stack_a, ft_lstnew(nbr));
+		nbr = ft_atoi(argv[i]);
+		printf("This is nbr: %d\n", nbr);
+		ft_duplicate_check(stack_a, &nbr);
+		ft_printdlist(stack_a);
+		ft_dlstadd_back(stack_a, ft_dlstnew(&nbr));
+		// Fix lst operations above
 		i++;
 	}
-	last = ft_lstlast(*stack_a);
-	last->next = *stack_a;
-	disorder = ft_disorder(stack_a);
-	ft_sorting_algorithm(stack_a, disorder, strategy, bench);
+	ft_printdlist(stack_a);
+	// disorder = ft_disorder(stack_a);
+	// ft_sorting_algorithm(stack_a, disorder, strategy, bench);
 }
 
 int	main(int argc, char **argv)

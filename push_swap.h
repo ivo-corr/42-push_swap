@@ -3,16 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 17:06:27 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/15 17:52:24 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 
 # include "libft.h"
+# include <limits.h>
+# include <unistd.h>
+# include <stdio.h>
 
 # define PUSH_SWAP_H
 
@@ -29,5 +32,9 @@ t_dlist	*ft_dlstnew(void *content);
 void	ft_printdlist(t_dlist **lst);
 int		ft_printf(const char *str, ...);
 int		ft_dlstsize(t_dlist *lst);
+void	ft_dlstclear(t_dlist **lst, void (*del)(void *));
+int		ft_integer_check(char *str);
+void	ft_duplicate_check(t_dlist **stack_a, int *nbr);
+void	ft_error(void);
 
 #endif
