@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:33:14 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/14 17:08:20 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/15 17:01:06 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,4 +77,3 @@ void	ft_printdlist(t_dlist **lst)
 	}
 	ft_printf("\n");
 }
-
