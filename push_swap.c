@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/15 17:55:09 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/16 17:57:26 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static void	populate_stack(char **argv, int i, int strategy, int bench)
 	t_dlist	**stack_a;
 	t_dlist	*last;
 
-	stack_a = malloc(sizeof(t_dlist));
+	stack_a = malloc(sizeof(t_dlist *));
 	*stack_a = NULL;
 	while (argv[i])
 	{
@@ -50,12 +50,13 @@ static void	populate_stack(char **argv, int i, int strategy, int bench)
 		nbr = ft_atoi(argv[i]);
 		printf("This is nbr: %d\n", nbr);
 		ft_duplicate_check(stack_a, &nbr);
-		ft_printdlist(stack_a);
 		ft_dlstadd_back(stack_a, ft_dlstnew(&nbr));
+		ft_printdlist(stack_a);
 		// Fix lst operations above
+		// fixed by making dlstnew allocate memory for the content instead of taking the address of the parameter
+		// however it may be a good idea to just change the type of the linked list to just int so we don't have to malloc
 		i++;
 	}
-	ft_printdlist(stack_a);
 	// disorder = ft_disorder(stack_a);
 	// ft_sorting_algorithm(stack_a, disorder, strategy, bench);
 }

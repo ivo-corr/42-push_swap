@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/15 17:37:46 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/16 17:42:15 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ft_error(void)
 void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
 {
 	t_dlist	*i;
-	
+
 	i = *stack_a;
 	while (i)
 	{

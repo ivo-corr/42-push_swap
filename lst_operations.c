@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:33:14 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/15 17:01:06 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/16 17:55:29 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,14 @@
 t_dlist	*ft_dlstnew(void *content)
 {
 	t_dlist	*node;
+	int		*c;
 
 	node = ft_calloc(1, sizeof(t_dlist));
 	if (!node)
 		return (NULL);
-	node->content = content;
+	c = malloc(sizeof(int));
+	*c = *(int *)content;
+	node->content = c;
 	node->prev = NULL;
 	node->next = NULL;
 	return (node);
@@ -70,7 +73,7 @@ void	ft_printdlist(t_dlist **lst)
 	i = *lst;
 	while (i)
 	{
-		ft_printf("%i", i->content);
+		ft_printf("%i", *(int *)i->content);
 		if (i->next)
 			ft_printf(" <-> ");
 		i = i->next;
