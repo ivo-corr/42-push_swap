@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 11:44:14 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/18 13:42:38 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,8 @@ static void	populate_stack(char **argv, int i, int strategy, int bench)
 	// sa(stack_a);
 	ft_printdlist(stack_a);
 	disorder = ft_disorder(stack_a);
-	printf("%i", disorder);
+	ft_printf("%i.", disorder / 100);
+	ft_printf("%i", disorder % 100);
 	// ft_sorting_algorithm(stack_a, disorder, strategy, bench);
 }
 

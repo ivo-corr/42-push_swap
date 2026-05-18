@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:48:56 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 11:40:05 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/18 13:37:23 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,11 @@ int	ft_disorder(t_dlist **stack_a)
 		while (j < ft_dlstsize(*stack_a))
 		{
 			total_pairs++;
-			if (*(int *)(*stack_a)->content > *(int *)(*stack_a)->next->content)
-			{
+			if (*(int *)(ft_dlstindex(stack_a, i)->content) > *(int *)(ft_dlstindex(stack_a, j)->content))
 				mistakes++;
-			}
 			j++;
 		}
 		i++;
 	}
 	return ((10000 * mistakes) / total_pairs);
 }
-

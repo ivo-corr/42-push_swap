@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 11:25:14 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/18 13:24:12 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,7 @@ void	ft_duplicate_check(t_dlist **stack_a, int *nbr);
 void	ft_error(void);
 void	sa(t_dlist **stack_a);
 int		ft_disorder(t_dlist **stack_a);
+t_dlist	*ft_dlstindex(t_dlist **stack, int i);
+
 
 #endif
