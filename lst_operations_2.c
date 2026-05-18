@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/16 17:48:54 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/16 18:05:59 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_dlstclear(t_dlist **lst, void (*del)(void *))
 		{
 			tmp = node;
 			node = node->next;
-			free(tmp->content);
+			del(tmp->content);
 			free(tmp);
 		}
 		*lst = NULL;

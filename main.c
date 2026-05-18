@@ -6,20 +6,20 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:53:50 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/16 17:33:23 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/16 18:06:43 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// int	main(int argc, char **argv)
-// {
-// 	int	i;
+int	main(int argc, char **argv)
+{
+	int	i;
 
-// 	i = 0;
-// 	while (i < argc)
-// 	{
-// 		ft_printf("%s\n", argv[i]);
-// 		i++;
-// 	}
-// }
+	i = 0;
+	while (i < argc)
+	{
+		ft_printf("%s\n", argv[i]);
+		i++;
+	}
+}
