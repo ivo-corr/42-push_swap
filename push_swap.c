@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 11:44:14 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/18 15:18:12 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,32 +34,30 @@ static int	ft_strategy_recognition(char *argv)
 		return (0);
 }
 
-static void	populate_stack(char **argv, int i, int strategy, int bench)
+static void	populate_stack(char **argv, int strategy, int bench)
 {
 	int		nbr;
+	int		i;
 	int		disorder;
 	t_dlist	**stack_a;
 	t_dlist	*last;
 
 	stack_a = malloc(sizeof(t_dlist *));
 	*stack_a = NULL;
+	i = 0;
 	while (argv[i])
 	{
 		if (!ft_integer_check(argv[i]))
 			return (ft_error());
 		nbr = ft_atoi(argv[i]);
-		printf("This is nbr: %d\n", nbr);
 		ft_duplicate_check(stack_a, &nbr);
 		ft_dlstadd_back(stack_a, ft_dlstnew(&nbr));
-		// ft_printdlist(stack_a);
-		// Fix lst operations above
-		// fixed by making dlstnew allocate memory for the content instead of taking the address of the parameter
 		// however it may be a good idea to just change the type of the linked list to just int so we don't have to malloc
 		i++;
 	}
 	ft_printdlist(stack_a);
 	// sa(stack_a);
-	ft_printdlist(stack_a);
+	// ft_printdlist(stack_a);
 	disorder = ft_disorder(stack_a);
 	printf("%i", disorder);
 	// ft_sorting_algorithm(stack_a, disorder, strategy, bench);
@@ -67,9 +65,11 @@ static void	populate_stack(char **argv, int i, int strategy, int bench)
 
 int	main(int argc, char **argv)
 {
-	int	i;
-	int	strategy;
-	int	bench;
+	int		i;
+	int		strategy;
+	int		bench;
+	char	**elements;
+	char	**add;
 
 	i = 1;
 	strategy = 0;
@@ -88,6 +88,14 @@ int	main(int argc, char **argv)
 		i = 1;
 	else if ((!strategy && bench) || (strategy && !bench))
 		i = 2;
-	populate_stack(argv, i, strategy, bench);
+	elements = NULL;
+	while (argv[i])
+	{
+		add = ft_split(argv[i], ' ');
+		elements = arr_merge(elements, add);
+		free(add);
+		i++;
+	}
+	populate_stack(elements, strategy, bench);
 	return (0);
 }
