@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_algos.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/14 15:55:00 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/18 11:27:19 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void ft_simple(t_list **stack_a, int bench){}
-void ft_medium(t_list **stack_a, int bench){}
-void ft_complex(t_list **stack_a, int bench){}
+void ft_simple(t_dlist **stack_a, int bench){}
+void ft_medium(t_dlist **stack_a, int bench){}
+void ft_complex(t_dlist **stack_a, int bench){}
 
-void ft_adaptive(t_list **stack_a, float disorder, int bench)
+void ft_adaptive(t_dlist **stack_a, int disorder, int bench)
 {
-	if (disorder < 0.2)
+	if (disorder < 2000)
 		ft_simple(stack_a, bench);
-	else if (disorder >= 0.2 && disorder < 0.5)
+	else if (disorder >= 2000 && disorder < 5000)
 		ft_medium(stack_a, bench);
-	else if (disorder >= 0.5)
+	else if (disorder >= 5000)
 		ft_complex(stack_a, bench);	
 }
 
-void ft_sorting_algorithm(t_list **stack_a, float disorder, int strategy, int bench)
+void ft_sorting_algorithm(t_dlist **stack_a, int disorder, int strategy, int bench)
 {
 	if (strategy == 0 || strategy == 4)
 		ft_adaptive(stack_a, disorder, bench);

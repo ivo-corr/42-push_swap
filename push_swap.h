@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 13:24:12 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/18 16:04:41 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ void	ft_duplicate_check(t_dlist **stack_a, int *nbr);
 void	ft_error(void);
 void	sa(t_dlist **stack_a);
 int		ft_disorder(t_dlist **stack_a);
-t_dlist	*ft_dlstindex(t_dlist **stack, int i);
-
+char	**arr_merge(char **arr, char **el);
 
 #endif
