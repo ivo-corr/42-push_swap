@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 16:04:41 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/18 17:45:39 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,5 +39,9 @@ void	ft_error(void);
 void	sa(t_dlist **stack_a);
 int		ft_disorder(t_dlist **stack_a);
 char	**arr_merge(char **arr, char **el);
+void	r_stack(t_dlist **lst, char c);
+void	rr_stack(t_dlist **lst, char c);
+void	r_both(t_dlist **stack_a, t_dlist **stack_b);
+void	rr_both(t_dlist **stack_a, t_dlist **stack_b);
 
 #endif
