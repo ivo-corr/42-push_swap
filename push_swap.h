@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/19 13:51:41 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/19 15:13:47 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,5 +45,6 @@ void	r_stack(t_dlist **lst, char c);
 void	rr_stack(t_dlist **lst, char c);
 void	r_both(t_dlist **stack_a, t_dlist **stack_b);
 void	rr_both(t_dlist **stack_a, t_dlist **stack_b);
+t_dlist	*ft_dlstindex(t_dlist **stack, int i);
 
 #endif
