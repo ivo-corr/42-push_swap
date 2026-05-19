@@ -1,0 +1,95 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   operations_dina.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/18 16:26:19 by drezan            #+#    #+#             */
+/*   Updated: 2026/05/18 17:46:00 by drezan           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	r_stack(t_dlist **lst, char c)
+{
+	t_dlist	*first;
+	t_dlist	*last;
+
+	first = (*lst);
+	last = ft_dlstlast(*lst);
+	(*lst) = first->next;
+	(*lst)->prev = NULL;
+	last->next = first;
+	first->prev = last;
+	first->next = NULL;
+	if (c == 'a')
+		write(1, "ra\n", 3);
+	else if (c == 'b')
+		write(1, "rb\n", 3);
+	else
+		return ;
+}
+
+void	rr_stack(t_dlist **lst, char c)
+{
+	t_dlist	*first;
+	t_dlist	*last;
+
+	first = (*lst);
+	last = ft_dlstlast(*lst);
+	last->next = first;
+	first->prev = last;
+	last->prev->next = NULL;
+	(*lst) = last;
+	(*lst)->prev = NULL;
+	if (c == 'a')
+		write(1, "rra\n", 4);
+	else if (c == 'b')
+		write(1, "rrb\n", 4);
+	else
+		return ;
+}
+
+void	r_both(t_dlist **stack_a, t_dlist **stack_b)
+{
+	r_stack(stack_a, '/');
+	r_stack(stack_b, '/');
+	write(1, "rr\n", 3);
+}
+
+void	rr_both(t_dlist **stack_a, t_dlist **stack_b)
+{
+	rr_stack(stack_a, '/');
+	rr_stack(stack_b, '/');
+	write(1, "rrr\n", 4);
+}
+
+// int main(void)
+// {
+//     t_dlist **list1;
+// 	t_dlist **list2;
+// 	list1 = malloc(sizeof(t_dlist *));
+// 	*list1 = NULL;
+// 	for (int i = 1; i <= 10; i++)
+//     {
+//         int value = i * 10;
+//         t_dlist *new_node = ft_dlstnew(&value);
+//         ft_dlstadd_back(list1, new_node);
+//     }
+// 	list2 = malloc(sizeof(t_dlist *));
+// 	*list2 = NULL;
+// 	for (int i = 10; i >= 0; i--)
+//     {
+//         int value = i * 10;
+//         t_dlist *new_node = ft_dlstnew(&value);
+//         ft_dlstadd_back(list2, new_node);
+//     }
+// 	ft_printdlist(list1);
+// 	ft_printdlist(list2);
+// 	r_both(list1, list2);
+// 	ft_printdlist(list1);
+// 	ft_printdlist(list2);
+//     return (0);
+// }

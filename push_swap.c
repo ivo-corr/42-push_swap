@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 16:04:19 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/18 16:19:39 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,6 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	// sa(stack_a);
 	// ft_printdlist(stack_a);
 	disorder = ft_disorder(stack_a);
-	ft_printf("%i.", disorder / 100);
-	ft_printf("%i", disorder % 100);
 	// ft_sorting_algorithm(stack_a, disorder, strategy, bench);
 }
 

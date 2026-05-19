@@ -41,5 +41,9 @@ int		ft_disorder(t_dlist **stack_a);
 char	**arr_merge(char **arr, char **el);
 void	p(t_dlist **stack_a, t_dlist **stack_b, char c);
 void	ft_dlstadd_front(t_dlist **lst, t_dlist *new);
+void	r_stack(t_dlist **lst, char c);
+void	rr_stack(t_dlist **lst, char c);
+void	r_both(t_dlist **stack_a, t_dlist **stack_b);
+void	rr_both(t_dlist **stack_a, t_dlist **stack_b);
 
 #endif
