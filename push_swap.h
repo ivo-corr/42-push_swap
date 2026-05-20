@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/20 12:03:24 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/20 16:21:26 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_dlist
 	void			*content;
 	struct s_dlist	*prev;
 	struct s_dlist	*next;
+	int				index;
 }					t_dlist;
 
 void				ft_dlstadd_back(t_dlist **lst, t_dlist *new);

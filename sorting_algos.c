@@ -6,17 +6,13 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/20 13:17:43 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/20 16:21:41 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 void	ft_complex(t_dlist **stack_a, int bench)
-{
-}
-
-void	ft_medium(t_dlist **stack_a, int bench)
 {
 }
 
