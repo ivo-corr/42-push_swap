@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lst_operations.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:33:14 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/16 17:55:29 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/20 12:12:11 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ t_dlist	*ft_dlstnew(void *content)
 	node->next = NULL;
 	return (node);
 }
-
 
 void	ft_dlstadd_back(t_dlist **lst, t_dlist *new)
 {

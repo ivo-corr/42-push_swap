@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 15:21:23 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/20 12:14:18 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 void	ft_error(void)
 {
 	write(1, "Error\n", 7);
-	// return (0); Think about freeing everything allocated first. Maybe exit instead of return.
 }
 
 void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
@@ -35,7 +34,7 @@ void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
 	}
 }
 
-static long long	ft_atoi_LL(char *nptr)
+static long long	ft_atoi_ll(char *nptr)
 {
 	long long	nbr;
 	int			i;
@@ -73,7 +72,7 @@ int	ft_integer_check(char *nptr)
 			return (0);
 		i++;
 	}
-	nbr = ft_atoi_LL(nptr);
+	nbr = ft_atoi_ll(nptr);
 	if (nbr > INT_MAX || nbr < INT_MIN)
 		return (0);
 	return (1);

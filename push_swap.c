@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/18 16:19:39 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/20 11:58:58 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,18 +48,14 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	while (argv[i])
 	{
 		if (!ft_integer_check(argv[i]))
-			return (ft_error());
+			return (free(stack_a), ft_error());
 		nbr = ft_atoi(argv[i]);
 		ft_duplicate_check(stack_a, &nbr);
 		ft_dlstadd_back(stack_a, ft_dlstnew(&nbr));
-		// however it may be a good idea to just change the type of the linked list to just int so we don't have to malloc
 		i++;
 	}
-	ft_printdlist(stack_a);
-	// sa(stack_a);
-	// ft_printdlist(stack_a);
 	disorder = ft_disorder(stack_a);
-	// ft_sorting_algorithm(stack_a, disorder, strategy, bench);
+	ft_sorting_algorithm(stack_a, disorder, strategy, bench);
 }
 
 int	main(int argc, char **argv)

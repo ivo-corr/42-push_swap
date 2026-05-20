@@ -1,0 +1,4 @@
+[bench] disorder: 67.85%
+[bench] strategy: Simple / O(n^2)
+[bench] total_ops: 75
+[bench] ra: 56	sa: 19
