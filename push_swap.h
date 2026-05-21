@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/20 16:21:26 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/21 14:21:40 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,5 @@ void				ft_complex(t_dlist **stack_a, int bench);
 void				ft_medium(t_dlist **stack_a, int bench);
 void				ft_sorting_algorithm(t_dlist **stack_a, int disorder,
 						int strategy, int bench);
+int					ft_sqrt(int n);
 #endif

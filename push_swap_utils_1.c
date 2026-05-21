@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/20 12:14:18 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/21 14:07:59 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_error(void)
 {
-	write(1, "Error\n", 7);
+	write(2, "Error\n", 7);
 }
 
 void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
@@ -84,12 +84,8 @@ char	**arr_merge(char **arr, char **el)
 	int		j;
 	char	**new;
 
-	i = 0;
-	j = 0;
-	while (arr && arr[i])
-		i++;
-	while (el && el[j])
-		j++;
+	i = (int)sizeof(arr);
+	j = (int)sizeof(el);
 	new = malloc((size_t)(i + j + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
