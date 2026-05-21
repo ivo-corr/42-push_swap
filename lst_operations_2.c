@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lst_operations_2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/20 12:13:19 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/20 16:58:04 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,3 +56,30 @@ void	ft_dlstadd_front(t_dlist **lst, t_dlist *new)
 	}
 	*lst = new;
 }
+
+void	ft_dlstassign_index(t_dlist **stack, int *arr)
+{
+	t_dlist	**tmp;
+	int		i;
+
+	i = 0;
+	tmp = stack;
+	while (tmp)
+	{
+		while (i < sizeof(arr))
+		{
+			if (*(int *)(*tmp)->content == arr[i])
+				(*tmp)->index = i;
+			i++;
+		}
+		*tmp = (*tmp)->next;
+	}
+}
+// int	main(void)
+// {
+// 	t_dlist 
+// 	int	c = 42;
+	
+// 	ft_dlstnew(&c);
+
+// }
