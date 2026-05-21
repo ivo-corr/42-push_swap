@@ -6,13 +6,13 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/21 15:24:49 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/21 15:26:28 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static	ft_lst_to_arr(t_dlist **stack_a)
+static	int *ft_lst_to_arr(t_dlist **stack_a)
 {
 	int		*arr;
 	int		i;
