@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap_utils.c                                  :+:      :+:    :+:   */
+/*   push_swap_utils_1.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/21 14:07:59 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/22 13:10:44 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,8 @@ int	ft_integer_check(char *nptr)
 	int			i;
 
 	i = 0;
+	if (!nptr)
+		return (0);
 	if (*nptr != '0' && ft_atoi(nptr) == 0)
 		return (0);
 	while (nptr[i])
@@ -84,8 +86,12 @@ char	**arr_merge(char **arr, char **el)
 	int		j;
 	char	**new;
 
-	i = (int)sizeof(arr);
-	j = (int)sizeof(el);
+	i = 0;
+	j = 0;
+	while (arr && arr[i])
+		i++;
+	while (el && el[j])
+		j++;	
 	new = malloc((size_t)(i + j + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
@@ -102,5 +108,6 @@ char	**arr_merge(char **arr, char **el)
 		j++;
 	}
 	new[i + j] = NULL;
+	free(arr);
 	return (new);
 }

@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/20 11:58:58 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/22 15:55:04 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,9 +84,16 @@ int	main(int argc, char **argv)
 	else if ((!strategy && bench) || (strategy && !bench))
 		i = 2;
 	elements = NULL;
+	
 	while (argv[i])
 	{
 		add = ft_split(argv[i], ' ');
+		if (!add || add[0] == NULL)
+			{
+				ft_error();
+				free(elements);
+				return (0);
+			}
 		elements = arr_merge(elements, add);
 		free(add);
 		i++;

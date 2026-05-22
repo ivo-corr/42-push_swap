@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/20 16:21:41 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/22 16:08:08 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ static void	ft_print_disorder(int disorder)
 void	ft_sorting_algorithm(t_dlist **stack_a, int disorder, int strategy,
 		int bench)
 {
+	int operations[11];
+	// set all elements to 0. Pass the array to every function. Write somewhere which operation coresponds to each index.
 	if (bench == 1)
 		ft_print_disorder(disorder);
 	if (strategy == 0 || strategy == 4)

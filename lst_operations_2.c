@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lst_operations_2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/20 16:58:04 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/22 14:59:24 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,32 +47,35 @@ t_dlist	*ft_dlstindex(t_dlist **stack, int i)
 void	ft_dlstadd_front(t_dlist **lst, t_dlist *new)
 {
 	if (*lst == NULL)
+	{	
 		*lst = new;
+		(*lst)->next = NULL;
+	}
 	else
 	{
 		new->prev = NULL;
 		new->next = *lst;
 		(*lst)->prev = new;
+		*lst = new;
 	}
-	*lst = new;
 }
 
-void	ft_dlstassign_index(t_dlist **stack, int *arr)
+void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 {
-	t_dlist	**tmp;
+	t_dlist	*tmp;
 	int		i;
 
-	i = 0;
-	tmp = stack;
+	tmp = *stack;
 	while (tmp)
 	{
-		while (i < sizeof(arr))
+		i = 0;
+		while (i < size)
 		{
-			if (*(int *)(*tmp)->content == arr[i])
-				(*tmp)->index = i;
+			if (*(int *)(tmp)->content == arr[i])
+				(tmp)->index = i;
 			i++;
 		}
-		*tmp = (*tmp)->next;
+		tmp = (tmp)->next;
 	}
 }
 // int	main(void)
