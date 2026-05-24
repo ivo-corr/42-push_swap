@@ -3,38 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   operations_1.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/24 16:47:20 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/20 13:23:54 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	s(t_dlist **stack, char c,
-			struct s_opcount *operations)
+void	s(t_dlist **stack_a, char c)
 {
 	t_dlist	*tmp;
 
-	if (ft_dlstsize(*stack) >= 2)
+	if (ft_dlstsize(*stack_a) >= 2)
 	{
-		tmp = (*stack)->next->next;
-		(*stack)->prev = (*stack)->next;
-		(*stack)->next = tmp;
-		(*stack)->prev->prev = NULL;
-		(*stack)->prev->next = (*stack);
+		tmp = (*stack_a)->next->next;
+		(*stack_a)->prev = (*stack_a)->next;
+		(*stack_a)->next = tmp;
+		(*stack_a)->prev->prev = NULL;
+		(*stack_a)->prev->next = (*stack_a);
 	}
-	*stack = (*stack)->prev;
+	*stack_a = (*stack_a)->prev;
 	ft_printf("s%c\n", c);
-	if (operations && c == 'a')
-		(*operations).sa++;
-	else if (operations && c == 'b')
-		(*operations).sb++;
 }
 
-void	p(t_dlist **stack_a, t_dlist **stack_b, char c,
-			struct s_opcount *operations)
+void	p(t_dlist **stack_a, t_dlist **stack_b, char c)
 {
 	t_dlist	*tmp;
 
@@ -43,16 +37,12 @@ void	p(t_dlist **stack_a, t_dlist **stack_b, char c,
 		tmp = *stack_b;
 		*stack_b = (*stack_b)->next;
 		ft_dlstadd_front(stack_a, tmp);
-		if (operations)
-			(*operations).pa++;
 	}
 	if (c == 'b' && ft_dlstsize(*stack_a) > 0)
 	{
 		tmp = *stack_a;
 		*stack_a = (*stack_a)->next;
 		ft_dlstadd_front(stack_b, tmp);
-		if (operations)
-			(*operations).pb++;
 	}
 	ft_printf("p%c\n", c);
 }
