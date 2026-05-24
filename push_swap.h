@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/22 18:31:57 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/24 16:50:20 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,14 @@ char				**arr_merge(char **arr, char **el);
 void				p(t_dlist **stack_a, t_dlist **stack_b, char c,
 						struct s_opcount *operations);
 void				ft_dlstadd_front(t_dlist **lst, t_dlist *new);
-void				r_stack(t_dlist **lst, char c);
-void				rr_stack(t_dlist **lst, char c);
-void				r_both(t_dlist **stack_a, t_dlist **stack_b);
-void				rr_both(t_dlist **stack_a, t_dlist **stack_b);
+void				r_stack(t_dlist **lst, char c,
+						struct s_opcount operations);
+void				rr_stack(t_dlist **lst, char c,
+						struct s_opcount operations);
+void				r_both(t_dlist **stack_a, t_dlist **stack_b,
+						struct s_opcount operations);
+void				rr_both(t_dlist **stack_a, t_dlist **stack_b,
+						struct s_opcount operations);
 t_dlist				*ft_dlstindex(t_dlist **stack, int i);
 void				ft_simple(t_dlist **stack_a, int bench,
 						struct s_opcount *operations);
