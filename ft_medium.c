@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 10:37:20 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 10:56:11 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int *ft_lst_to_arr(t_dlist **stack_a)
+static int	*ft_lst_to_arr(t_dlist **stack_a)
 {
-	int *arr;
-	int i;
-	t_dlist *temp;
+	int		*arr;
+	int		i;
+	t_dlist	*temp;
 
 	temp = *stack_a;
 	arr = ft_calloc(ft_dlstsize(*stack_a), sizeof(int));
@@ -30,12 +30,12 @@ static int *ft_lst_to_arr(t_dlist **stack_a)
 	return (arr);
 }
 
-static int *ft_bubble_sort(t_dlist **stack_a, int size)
+static int	*ft_bubble_sort(t_dlist **stack_a, int size)
 {
-	int *arr;
-	int i;
-	int swaps;
-	int temp;
+	int	*arr;
+	int	i;
+	int	swaps;
+	int	temp;
 
 	arr = ft_lst_to_arr(stack_a);
 	swaps = 1;
@@ -58,16 +58,16 @@ static int *ft_bubble_sort(t_dlist **stack_a, int size)
 	return (arr);
 }
 
-void ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
+void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 {
-	int *arr;
-	int root;
-	int remainder;
-	int lstsize;
-	t_dlist **stack_b;
-	int i;
-	int index;
-	int push;
+	int		*arr;
+	int		root;
+	int		remainder;
+	int		lstsize;
+	t_dlist	**stack_b;
+	int		i;
+	int		index;
+	int		push;
 
 	lstsize = ft_dlstsize(*stack_a);
 	arr = ft_bubble_sort(stack_a, lstsize);
@@ -76,7 +76,6 @@ void ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	remainder = lstsize - (root * root);
 	stack_b = malloc(sizeof(t_dlist *));
 	*stack_b = NULL;
-
 	while ((*operations).pb < remainder)
 	{
 		if ((*stack_a)->index >= (root * root) && (*stack_a)->index < lstsize)
@@ -96,7 +95,8 @@ void ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		push = 0;
 		while (push < root)
 		{
-			if ((*stack_a)->index >= (root * (i - 1)) && (*stack_a)->index < (root * i))
+			if ((*stack_a)->index >= (root * (i - 1))
+				&& (*stack_a)->index < (root * i))
 			{
 				p(stack_a, stack_b, 'b', operations);
 				push++;
@@ -118,8 +118,6 @@ void ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		i++;
 	}
 	ft_simple(stack_a, 0, operations);
-
-
 	if (bench == 1)
 	{
 		ft_putstr_fd("[bench] strategy: Medium / O(n√n)", 2);
