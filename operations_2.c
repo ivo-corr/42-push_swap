@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/24 16:43:47 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 10:21:35 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,13 @@ void	rr_both(t_dlist **stack_a, t_dlist **stack_b,
 		(*operations).rrr++;
 }
 
+void	set_total(struct s_opcount *operations)
+{
+	operations->total = operations->sa + operations->sb
+		+ operations->ss + operations->pa + operations->pb + operations->ra
+		+ operations->rb + operations->rr + operations->rra
+		+ operations->rrb + operations->rrr;
+}
 // int main(void)
 // {
 // 	t_dlist	**list1;

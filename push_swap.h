@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 07:28:35 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 10:37:13 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 
 # define PUSH_SWAP_H
 
+# define TOTAL sa + sb + ss + pa + pb + ra +
 struct s_opcount
 {
 	int	sa;
@@ -80,5 +81,7 @@ void				ft_sorting_algorithm(t_dlist **stack_a, int disorder,
 						int strategy, int bench);
 int					ft_sqrt(int n);
 void				ft_dlstassign_index(t_dlist **stack, int *arr, int lstsize);
+void				set_total(struct s_opcount *operations);
+void				print_bench(struct s_opcount *operations);
 
 #endif

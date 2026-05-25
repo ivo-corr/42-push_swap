@@ -6,17 +6,17 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 08:46:06 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 10:37:20 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	*ft_lst_to_arr(t_dlist **stack_a)
+static int *ft_lst_to_arr(t_dlist **stack_a)
 {
-	int		*arr;
-	int		i;
-	t_dlist	*temp;
+	int *arr;
+	int i;
+	t_dlist *temp;
 
 	temp = *stack_a;
 	arr = ft_calloc(ft_dlstsize(*stack_a), sizeof(int));
@@ -30,12 +30,12 @@ static int	*ft_lst_to_arr(t_dlist **stack_a)
 	return (arr);
 }
 
-static int	*ft_bubble_sort(t_dlist **stack_a, int size)
+static int *ft_bubble_sort(t_dlist **stack_a, int size)
 {
-	int	*arr;
-	int	i;
-	int	swaps;
-	int	temp;
+	int *arr;
+	int i;
+	int swaps;
+	int temp;
 
 	arr = ft_lst_to_arr(stack_a);
 	swaps = 1;
@@ -58,16 +58,16 @@ static int	*ft_bubble_sort(t_dlist **stack_a, int size)
 	return (arr);
 }
 
-void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
+void ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 {
-	int		*arr;
-	int		root;
-	int		remainder;
-	int		lstsize;
-	t_dlist	**stack_b;
-	int		i;
-	int		index;
-	int		push;
+	int *arr;
+	int root;
+	int remainder;
+	int lstsize;
+	t_dlist **stack_b;
+	int i;
+	int index;
+	int push;
 
 	lstsize = ft_dlstsize(*stack_a);
 	arr = ft_bubble_sort(stack_a, lstsize);
@@ -91,7 +91,7 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		index++;
 	}
 	i = root;
-	while (i > 0) 
+	while (i > 0)
 	{
 		push = 0;
 		while (push < root)
@@ -117,6 +117,12 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		p(stack_a, stack_b, 'a', operations);
 		i++;
 	}
-	ft_simple(stack_a, 1, operations);
-	ft_printf("push_a: %d, push_b: %d, rotate_a: %d, rotate_b: %d, operations: %d\n", (*operations).pa, (*operations).pb, (*operations).ra, (*operations).rb, ((*operations).pa + (*operations).pb + (*operations).ra + (*operations).rb));
+	ft_simple(stack_a, 0, operations);
+
+
+	if (bench == 1)
+	{
+		ft_putstr_fd("[bench] strategy: Medium / O(n√n)", 2);
+		print_bench(operations);
+	}
 }

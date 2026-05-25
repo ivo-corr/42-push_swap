@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 13:02:59 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 07:46:24 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 10:38:58 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ static void	ft_simple_helper(t_dlist **stack_a, int disorder,
 	while (disorder > 0)
 	{
 		rotations = 0;
-		// while (rotations < ft_dlstsize(*stack_a) - 1)
 		while (rotations < ft_dlstsize(*stack_a) - 1)
 		{
 			if (*(int *)(*stack_a)->content > *(int *)(*stack_a)->next->content)
@@ -45,26 +44,13 @@ static void	ft_simple_helper(t_dlist **stack_a, int disorder,
 void	ft_simple(t_dlist **stack_a, int bench, struct s_opcount *operations)
 {
 	int	disorder;
-	// int	sum_rotations;
-	// int	swaps;
 
-	// swaps = 0;
-	// sum_rotations = 0;
 	disorder = ft_disorder(stack_a);
-	// ft_simple_helper(stack_a, disorder, &sum_rotations, &swaps);
 	ft_simple_helper(stack_a, disorder, operations);
 
 	if (bench == 1)
 	{
 		ft_putstr_fd("[bench] strategy: Simple / O(n^2)", 2);
-		ft_putstr_fd("\n[bench] total_ops: ", 2);
-		// ft_putnbr_fd(sum_rotations + swaps, 2);
-		ft_putnbr_fd((*operations).total + (*operations).sa, 2);
-		ft_putstr_fd("\n[bench] ra: ", 2);
-		// ft_putnbr_fd(sum_rotations, 2);
-		ft_putnbr_fd((*operations).total, 2);
-		ft_putstr_fd("\tsa: ", 2);
-		// ft_putnbr_fd(swaps, 2);
-		ft_putnbr_fd((*operations).sa, 2);
+		print_bench(operations);
 	}
 }
