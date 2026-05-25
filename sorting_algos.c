@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/22 18:36:50 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 11:10:56 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 
 void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
 {
+	(void)stack_a;
+	(void)bench;
+	(void)operations;
 }
 
 void	ft_adaptive(t_dlist **stack_a, int disorder, int bench,

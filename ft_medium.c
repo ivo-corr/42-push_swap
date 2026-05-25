@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 10:56:11 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/25 11:55:11 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,6 +118,8 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		i++;
 	}
 	ft_simple(stack_a, 0, operations);
+
+
 	if (bench == 1)
 	{
 		ft_putstr_fd("[bench] strategy: Medium / O(n√n)", 2);

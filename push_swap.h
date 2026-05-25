@@ -6,13 +6,13 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 10:37:13 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 11:09:27 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 
-# include "libft.h"
+# include "libft/libft.h"
 # include <limits.h>
 # include <stdio.h>
 # include <unistd.h>
