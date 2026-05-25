@@ -1,1 +1,5 @@
-a.out: malloc.c:2617: sysmalloc: Assertion `(old_top == initial_top (av) && old_size == 0) || ((unsigned long) (old_size) >= MINSIZE && prev_inuse (old_top) && ((unsigned long) old_end & (pagesize - 1)) == 0)' failed.
+[bench] disorder: 100.00%
+[bench] strategy: Medium / O(n√n)
+[bench] total_ops: 1650
+[bench] sa: 450	sb: 0	ss: 0	pa: 100	pb: 100
+[bench] ra: 900	rb: 100	rr: 0	rra: 0	rrb: 0	rrr: 0

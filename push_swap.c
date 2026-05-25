@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/22 15:55:04 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/25 11:09:59 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	int		i;
 	int		disorder;
 	t_dlist	**stack_a;
-	t_dlist	*last;
 
 	stack_a = malloc(sizeof(t_dlist *));
 	*stack_a = NULL;

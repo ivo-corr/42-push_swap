@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/22 16:04:04 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/25 13:24:15 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static int	*ft_bubble_sort(t_dlist **stack_a, int size)
 	return (arr);
 }
 
-void	ft_medium(t_dlist **stack_a, int bench)
+void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 {
 	int		*arr;
 	int		root;
@@ -68,15 +68,7 @@ void	ft_medium(t_dlist **stack_a, int bench)
 	int		i;
 	int		index;
 	int		push;
-	int		rotate_a;
-	int		rotate_b;
-	int		push_b;
-	int		push_a;
 
-	rotate_a = 0;
-	rotate_b = 0;
-	push_b = 0;
-	push_a = 0;
 	lstsize = ft_dlstsize(*stack_a);
 	arr = ft_bubble_sort(stack_a, lstsize);
 	ft_dlstassign_index(stack_a, arr, lstsize);
@@ -84,25 +76,17 @@ void	ft_medium(t_dlist **stack_a, int bench)
 	remainder = lstsize - (root * root);
 	stack_b = malloc(sizeof(t_dlist *));
 	*stack_b = NULL;
-
-	while (push_b < remainder)
+	while ((*operations).pb < remainder)
 	{
 		if ((*stack_a)->index >= (root * root) && (*stack_a)->index < lstsize)
-		{
-			p(stack_a, stack_b, 'b');
-			push_b++;
-		}
+			p(stack_a, stack_b, 'b', operations);
 		else
-		{
-			r_stack(stack_a, 'a');
-			rotate_a++;
-		}
+			r_stack(stack_a, 'a', operations);
 	}
 	index = 0;
 	while (index < remainder)
 	{
-		r_stack(stack_b, 'b');
-		rotate_b++;
+		r_stack(stack_b, 'b', operations);
 		index++;
 	}
 	i = root;
@@ -111,34 +95,32 @@ void	ft_medium(t_dlist **stack_a, int bench)
 		push = 0;
 		while (push < root)
 		{
-			if ((*stack_a)->index >= (root * (i - 1)) && (*stack_a)->index < (root * i))
+			if ((*stack_a)->index >= (root * (i - 1))
+				&& (*stack_a)->index < (root * i))
 			{
-				p(stack_a, stack_b, 'b');
+				p(stack_a, stack_b, 'b', operations);
 				push++;
 			}
 			else
-			{
-				r_stack(stack_a, 'a');
-				rotate_a++;
-			}
+				r_stack(stack_a, 'a', operations);
 		}
-		push_b += push;
 		index = 0;
 		while (index < root)
 		{
-			r_stack(stack_b, 'b');
-			rotate_b++;
+			r_stack(stack_b, 'b', operations);
 			index++;
 		}
 		i--;
 	}
-	while (i <= lstsize)
+	while (i < lstsize)
 	{
-		p(stack_a, stack_b, 'a');
-		push_a++;
+		p(stack_a, stack_b, 'a', operations);
 		i++;
 	}
-	ft_simple(stack_a, 1);
-	// ft_printdlist(stack_a);
-	ft_printf("push_a: %d, push_b: %d, rotate_a: %d, rotate_b: %d, operations: %d\n", push_a, push_b, rotate_a, rotate_b, (push_a + push_b + rotate_a + rotate_b));
+	ft_simple(stack_a, 0, operations);
+	if (bench == 1)
+	{
+		ft_putstr_fd("[bench] strategy: Medium / O(n√n)", 2);
+		print_bench(operations);
+	}
 }
