@@ -12,12 +12,19 @@ FLAGS = -Wall -Wextra -Werror
 all: $(NAME)
 
 $(NAME):
-	cc $(FLAGS) $(SRCS) -o $(NAME)
+	make -C libft
+	cc $(FLAGS) $(SRCS) libft/libft.a -o $(NAME)
+
+.o: .c
+	cc -Wall -Wextra -Werror -c $< -o $@
+
 
 clean:
 	rm -f $(OBJS)
+	rm -f libft/*.o
 
 fclean: clean
-	rm -f push_swap
+	rm -f $(NAME)
+	rm -f libft/libft.a
 
 re: fclean all
