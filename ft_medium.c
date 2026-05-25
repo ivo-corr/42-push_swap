@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 07:27:27 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/25 08:46:06 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,13 +80,9 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	while ((*operations).pb < remainder)
 	{
 		if ((*stack_a)->index >= (root * root) && (*stack_a)->index < lstsize)
-		{
 			p(stack_a, stack_b, 'b', operations);
-		}
 		else
-		{
 			r_stack(stack_a, 'a', operations);
-		}
 	}
 	index = 0;
 	while (index < remainder)
@@ -95,7 +91,7 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		index++;
 	}
 	i = root;
-	while (i > 0)
+	while (i > 0) 
 	{
 		push = 0;
 		while (push < root)
@@ -106,9 +102,7 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 				push++;
 			}
 			else
-			{
 				r_stack(stack_a, 'a', operations);
-			}
 		}
 		index = 0;
 		while (index < root)
@@ -118,13 +112,11 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		}
 		i--;
 	}
-	while (i <= lstsize)
+	while (i < lstsize)
 	{
 		p(stack_a, stack_b, 'a', operations);
 		i++;
 	}
 	ft_simple(stack_a, 1, operations);
-	// ft_printdlist(stack_a);
-	// ft_printf("push_a: %d, push_b: %d, rotate_a: %d, rotate_b: %d, operations: %d\n", push_a, push_b, rotate_a, rotate_b, (push_a + push_b + rotate_a + rotate_b));
 	ft_printf("push_a: %d, push_b: %d, rotate_a: %d, rotate_b: %d, operations: %d\n", (*operations).pa, (*operations).pb, (*operations).ra, (*operations).rb, ((*operations).pa + (*operations).pb + (*operations).ra + (*operations).rb));
 }
