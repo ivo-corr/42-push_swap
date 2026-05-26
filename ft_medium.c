@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/26 12:02:34 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/26 13:40:27 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ static void	ft_sort_bucket(t_dlist **stack_a, t_dlist **stack_b,
 	while (size > 0)
 	{
 		moves = find_max_index(stack_b, root, size, relative);
+		ft_printdlist(stack_b);
 		while (moves > 0)
 		{
 			r_stack(stack_b, 'b', operations);
@@ -81,6 +82,7 @@ static void	ft_sort_bucket(t_dlist **stack_a, t_dlist **stack_b,
 			rr_stack(stack_b, 'b', operations);
 			relative--;
 			moves++;
+			
 		}
 		p(stack_a, stack_b, 'a', operations);
 		size--;
@@ -95,7 +97,6 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	int		lstsize;
 	t_dlist	**stack_b;
 	int		i;
-	int		index;
 	int		push;
 
 	lstsize = ft_dlstsize(*stack_a);
@@ -129,7 +130,9 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		}
 		i--;
 	}
-	ft_simple(stack_a, 0, operations);
+	if (remainder > 1)
+		ft_simple(stack_a, 0, operations);
+	ft_printdlist(stack_a);
 	while (i < root)
 	{
 		ft_sort_bucket(stack_a, stack_b, operations, root);
