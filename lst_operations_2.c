@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lst_operations_2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/22 14:59:24 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/26 11:51:57 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,11 +78,43 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 		tmp = (tmp)->next;
 	}
 }
-// int	main(void)
-// {
-// 	t_dlist 
-// 	int	c = 42;
-	
-// 	ft_dlstnew(&c);
 
-// }
+int	find_max_index(t_dlist **stack, int root, int size, int relative)
+{
+	static int	maxmax;
+	int			moves;
+	int			max;
+	t_dlist		*node;
+
+	maxmax = (root * root) - 1;
+	node = *stack;
+	(node)->prev = ft_dlstlast(node);
+	ft_dlstlast(node)->next = node;
+	moves = relative;
+	max = (node)->index;
+	while (moves > 0)
+	{
+		if ((node)->index > max)
+		{
+			maxmax--;
+			(*stack)->prev->next = NULL;
+			(*stack)->prev = NULL;
+			return (moves - relative);
+		}
+		node = node->prev;
+		moves--;
+	}
+	while (moves < size)
+	{
+		if ((node)->index > max)
+		{
+			maxmax--;
+			(*stack)->prev->next = NULL;
+			(*stack)->prev = NULL;
+			return (moves - relative);
+		}
+		node = node->next;
+		moves++;
+	}
+	return (-1);
+}
