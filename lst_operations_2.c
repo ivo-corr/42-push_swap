@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/26 11:51:57 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/26 14:10:05 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ int	find_max_index(t_dlist **stack, int root, int size, int relative)
 	max = (node)->index;
 	while (moves > 0)
 	{
-		if ((node)->index > max)
+		if ((node)->index == max)
 		{
 			maxmax--;
 			(*stack)->prev->next = NULL;
@@ -106,7 +106,7 @@ int	find_max_index(t_dlist **stack, int root, int size, int relative)
 	}
 	while (moves < size)
 	{
-		if ((node)->index > max)
+		if ((node)->index == max)
 		{
 			maxmax--;
 			(*stack)->prev->next = NULL;
