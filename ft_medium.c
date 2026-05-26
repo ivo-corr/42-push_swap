@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 13:15:48 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/26 12:02:34 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,35 @@ static int	*ft_bubble_sort(t_dlist **stack_a, int size)
 	return (arr);
 }
 
+static void	ft_sort_bucket(t_dlist **stack_a, t_dlist **stack_b,
+		struct s_opcount *operations, int root)
+{
+	int	moves;
+	int	relative;
+	int	size;
+
+	size = root;
+	relative = 0;
+	while (size > 0)
+	{
+		moves = find_max_index(stack_b, root, size, relative);
+		while (moves > 0)
+		{
+			r_stack(stack_b, 'b', operations);
+			relative++;
+			moves--;
+		}
+		while (moves < 0)
+		{
+			rr_stack(stack_b, 'b', operations);
+			relative--;
+			moves++;
+		}
+		p(stack_a, stack_b, 'a', operations);
+		size--;
+	}
+}
+
 void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 {
 	int		*arr;
@@ -76,19 +105,13 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	remainder = lstsize - (root * root);
 	stack_b = malloc(sizeof(t_dlist *));
 	*stack_b = NULL;
-	while ((*operations).pb < remainder)
-	{
-		if ((*stack_a)->index >= (root * root) && (*stack_a)->index < lstsize)
-			p(stack_a, stack_b, 'b', operations);
-		else
-			r_stack(stack_a, 'a', operations);
-	}
-	index = 0;
-	while (index < remainder)
-	{
-		r_stack(stack_b, 'b', operations);
-		index++;
-	}
+	// while ((*operations).pb < remainder)
+	// {
+	// 	if ((*stack_a)->index >= (root * root) && (*stack_a)->index < lstsize)
+	// 		p(stack_a, stack_b, 'b', operations);
+	// 	else
+	// 		r_stack(stack_a, 'a', operations);
+	// }
 	i = root;
 	while (i > 0)
 	{
@@ -104,20 +127,14 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 			else
 				r_stack(stack_a, 'a', operations);
 		}
-		index = 0;
-		while (index < root)
-		{
-			r_stack(stack_b, 'b', operations);
-			index++;
-		}
 		i--;
 	}
-	while (i < lstsize)
+	ft_simple(stack_a, 0, operations);
+	while (i < root)
 	{
-		p(stack_a, stack_b, 'a', operations);
+		ft_sort_bucket(stack_a, stack_b, operations, root);
 		i++;
 	}
-	ft_simple(stack_a, 0, operations);
 	if (bench == 1)
 	{
 		ft_putstr_fd("[bench] strategy: Medium / O(n√n)", 2);
