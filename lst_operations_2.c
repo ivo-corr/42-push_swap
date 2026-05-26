@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/26 14:10:05 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/26 14:53:39 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,22 +81,21 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 
 int	find_max_index(t_dlist **stack, int root, int size, int relative)
 {
-	static int	maxmax;
+	int			maxmax;
+	static int	calls = -1;	
 	int			moves;
-	int			max;
 	t_dlist		*node;
 
-	maxmax = (root * root) - 1;
+	calls++;
+	maxmax = (root * root) - 1 - calls;
 	node = *stack;
 	(node)->prev = ft_dlstlast(node);
 	ft_dlstlast(node)->next = node;
 	moves = relative;
-	max = (node)->index;
 	while (moves > 0)
 	{
-		if ((node)->index == max)
+		if ((node)->index == maxmax)
 		{
-			maxmax--;
 			(*stack)->prev->next = NULL;
 			(*stack)->prev = NULL;
 			return (moves - relative);
@@ -106,9 +105,8 @@ int	find_max_index(t_dlist **stack, int root, int size, int relative)
 	}
 	while (moves < size)
 	{
-		if ((node)->index == max)
+		if ((node)->index == maxmax)
 		{
-			maxmax--;
 			(*stack)->prev->next = NULL;
 			(*stack)->prev = NULL;
 			return (moves - relative);
