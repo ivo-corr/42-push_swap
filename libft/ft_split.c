@@ -3,109 +3,109 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/20 15:39:54 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/04 17:37:17 by drezan           ###   ########.fr       */
+/*   Created: 2026/04/23 16:42:16 by icorrale          #+#    #+#             */
+/*   Updated: 2026/04/29 16:16:02 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 
-static size_t	ft_count(const char *s, char c)
+static int	skip_intro(char const *s, int i, char c)
 {
-	size_t	i;
-	size_t	count;
-
-	i = 0;
-	count = 0;
-	while (s && s[i])
-	{
-		if ((s[i] != c && s[i + 1] == c) || (s[i] != c && s[i + 1] == '\0'))
-			count++;
+	while (s[i] == c)
 		i++;
-	}
-	return (count);
+	return (i);
 }
 
-static void	ft_free(char **new, size_t j)
+static void	free_arr(int len, char	**arr)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (i < j)
-	{
-		free(new[i]);
-		i++;
-	}
-	free(new);
-}
-
-static char	*ft_strmalloc(const char *s, char c)
-{
-	size_t	i;
-	size_t	len;
-	char	*str;
-
-	len = 0;
-	i = 0;
-	while (s[len] != c && s[i])
-		len++;
-	str = malloc((len + 1) * sizeof(char));
-	if (!str)
-		return (NULL);
 	while (i < len)
 	{
-		str[i] = s[i];
+		free(arr[i]);
 		i++;
 	}
-	str[i] = '\0';
-	return (str);
+	free(arr);
+}
+
+static int	count_words(char *str, char s)
+{
+	int	i;
+	int	words;
+
+	i = 0;
+	if (str[0] != s && str[0] != '\0')
+		words = 1;
+	else
+		words = 0;
+	while (str[i])
+	{
+		if (str[i] == s && str[i + 1] != s && str[i + 1] != '\0')
+		{
+			words++;
+		}
+		i++;
+	}
+	return (words);
+}
+
+static void	*word_alloc(char *s, char c)
+{
+	if (ft_strchr(s, c))
+	{
+		return (ft_calloc((ft_strchr(s, c)) - (s) + 1, sizeof(char)));
+	}
+	else
+	{
+		return (ft_calloc((ft_strchr(s, 0)) - (s) + 1, sizeof(char)));
+	}
 }
 
 char	**ft_split(char const *s, char c)
 {
-	char	**new;
-	size_t	j;
-	size_t	i;
+	char	**result;
+	int		i;
+	int		j;
+	int		index;
 
-	new = malloc(sizeof(char *) * (ft_count(s, c) + 1));
-	if (!new)
+	result = ft_calloc(count_words((char *)s, c) + 1, sizeof(char *));
+	if (!result)
 		return (NULL);
 	i = 0;
-	j = 0;
+	index = 0;
 	while (s[i])
 	{
-		while (s[i] && s[i] == c)
-			i++;
+		i = skip_intro(s, i, c);
 		if (s[i])
+			result[index++] = word_alloc((char *)s + i, c);
+		if (index > 0 && !result[index - 1])
 		{
-			new[j] = ft_strmalloc(s + i, c);
-			if (!new[j])
-				return (ft_free(new, j), NULL);
-			j++;
+			free_arr(index - 1, result);
+			return (NULL);
 		}
+		j = 0;
 		while (s[i] && s[i] != c)
-			i++;
+			result[index - 1][j++] = s[i++];
 	}
-	return (new[j] = NULL, new);
+	return (result);
 }
 
 // int	main(void)
 // {
-// 	char const *s = "TRipouille";
-// 	char **expected = ft_split(s, ' ');
-// 	int i;
+// 	char	**arr;
+// 	int		i;
+
+// 	arr = ft_split("--hello-42--some-more-words-here.", '-');
 // 	i = 0;
-// 	while (expected[i])
+// 	while (i < 6)
 // 	{
-// 		printf("%s|", expected[i]);
-// 		free(expected[i]);
+// 		printf("%s\n", arr[i]);
+// 		free(arr[i]);
 // 		i++;
 // 	}
-// 	printf("%s|", expected[i]);
-// 	free(expected[i]);
-// 	free(expected);
-// 	return (0);
+// 	free(arr);
 // }
