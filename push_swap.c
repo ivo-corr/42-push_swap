@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 12:15:55 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/27 13:31:38 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,27 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	ft_dlstclear(stack_a, free);
 }
 
-static void create_elements(char **argv, int i){}
+static char	**create_elements(char **argv, int i)
+{
+	char	**elements;
+	char	**add;
+
+	elements = NULL;
+	while (argv[i])
+	{
+		add = ft_split(argv[i], ' ');
+		if (!add || add[0] == NULL)
+		{
+			ft_error();
+			ft_free_arr(elements);
+			free(add);
+			exit(1);
+		}
+		elements = arr_merge(elements, add);
+		i++;
+	}
+	return (elements);
+}
 
 int	main(int argc, char **argv)
 {
@@ -67,7 +87,6 @@ int	main(int argc, char **argv)
 	int		strategy;
 	int		bench;
 	char	**elements;
-	char	**add;
 
 	i = 1;
 	strategy = 0;
@@ -86,20 +105,7 @@ int	main(int argc, char **argv)
 		i = 1;
 	else if ((!strategy && bench) || (strategy && !bench))
 		i = 2;
-	elements = NULL;
-	while (argv[i])
-	{
-		add = ft_split(argv[i], ' ');
-		if (!add || add[0] == NULL)
-		{
-			ft_error();
-			ft_free_arr(elements);
-			free(add);
-			return (0);
-		}
-		elements = arr_merge(elements, add);
-		i++;
-	}
+	elements = create_elements(argv, i);
 	populate_stack(elements, strategy, bench);
 	return (0);
 }

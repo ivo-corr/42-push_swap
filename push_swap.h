@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 12:12:29 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/27 13:28:32 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,8 @@ int					ft_printf(const char *str, ...);
 int					ft_dlstsize(t_dlist *lst);
 void				ft_dlstclear(t_dlist **lst, void (*del)(void *));
 int					ft_integer_check(char *str);
-void				ft_duplicate_check(t_dlist **stack_a, int *nbr, char **argv);
+void				ft_duplicate_check(t_dlist **stack_a, int *nbr,
+						char **argv);
 void				ft_error(void);
 void				s(t_dlist **stack_a, char c, struct s_opcount *operations);
 int					ft_disorder(t_dlist **stack_a);
