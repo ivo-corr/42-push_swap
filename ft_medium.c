@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 09:00:15 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 10:57:20 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,16 +92,15 @@ void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
 {
 	int		i;
 	int		push;
-	int		index;
 
-	i = root;
-	while (i > 0)
+	i = 0;
+	while (i < root)
 	{
 		push = 0;
 		while (push < root)
 		{
-			if ((*stack_a)->index >= (root * (i - 1))
-				&& (*stack_a)->index < (root * i))
+			if ((*stack_a)->index >= (root * i)
+				&& (*stack_a)->index < (root * (i + 1)))
 			{
 				p(stack_a, stack_b, 'b', operations);
 				push++;
@@ -109,10 +108,7 @@ void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
 			else
 				r_stack(stack_a, 'a', operations);
 		}
-		index = 0;
-		while (index++ < root)
-			r_stack(stack_b, 'b', operations);
-		i--;
+		i++;
 	}
 }
 
@@ -127,6 +123,7 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	lstsize = ft_dlstsize(*stack_a);
 	arr = ft_bubble_sort(stack_a, lstsize);
 	ft_dlstassign_index(stack_a, arr, lstsize);
+	free(arr);
 	root = ft_sqrt(lstsize);
 	stack_b = malloc(sizeof(t_dlist *));
 	*stack_b = NULL;

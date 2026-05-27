@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/26 14:53:39 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 10:56:11 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ void	ft_dlstclear(t_dlist **lst, void (*del)(void *))
 		}
 		*lst = NULL;
 	}
+	free(lst);
 }
 
 t_dlist	*ft_dlstindex(t_dlist **stack, int i)
@@ -78,6 +79,8 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 		tmp = (tmp)->next;
 	}
 }
+
+
 
 int	find_max_index(t_dlist **stack, int root, int size, int relative)
 {

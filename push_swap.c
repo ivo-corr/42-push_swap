@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 11:09:59 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 11:37:37 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,14 +47,16 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	while (argv[i])
 	{
 		if (!ft_integer_check(argv[i]))
-			return (free(stack_a), ft_error());
+			return (ft_dlstclear(stack_a, free), ft_error());
 		nbr = ft_atoi(argv[i]);
 		ft_duplicate_check(stack_a, &nbr);
 		ft_dlstadd_back(stack_a, ft_dlstnew(&nbr));
 		i++;
 	}
+	ft_free_arr(argv);
 	disorder = ft_disorder(stack_a);
 	ft_sorting_algorithm(stack_a, disorder, strategy, bench);
+	ft_dlstclear(stack_a, free);
 }
 
 int	main(int argc, char **argv)
@@ -83,18 +85,18 @@ int	main(int argc, char **argv)
 	else if ((!strategy && bench) || (strategy && !bench))
 		i = 2;
 	elements = NULL;
-	
+
 	while (argv[i])
 	{
 		add = ft_split(argv[i], ' ');
 		if (!add || add[0] == NULL)
-			{
-				ft_error();
-				free(elements);
-				return (0);
-			}
+		{
+			ft_error();
+			ft_free_arr(elements);
+			return (0);
+		}
 		elements = arr_merge(elements, add);
-		free(add);
+		// ft_free_arr(add);
 		i++;
 	}
 	populate_stack(elements, strategy, bench);

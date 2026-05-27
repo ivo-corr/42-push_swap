@@ -6,11 +6,24 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 14:12:02 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 10:38:01 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 11:14:04 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	ft_free_arr(char **arr)
+{
+	int	i;
+
+	i = 0;
+	while (arr[i])
+	{
+		free(arr[i]);
+		i++;
+	}
+	free(arr);
+}
 
 int	ft_sqrt(int n)
 {

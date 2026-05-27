@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils_1.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/22 13:10:44 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/27 11:32:19 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ char	**arr_merge(char **arr, char **el)
 	while (arr && arr[i])
 		i++;
 	while (el && el[j])
-		j++;	
+		j++;
 	new = malloc((size_t)(i + j + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
@@ -99,15 +99,15 @@ char	**arr_merge(char **arr, char **el)
 	j = 0;
 	while (arr && arr[i])
 	{
-		new[i] = arr[i];
+		new[i] = ft_strdup(arr[i]);
 		i++;
 	}
 	while (el && el[j])
 	{
-		new[i + j] = el[j];
+		new[i + j] = ft_strdup(el[j]);
 		j++;
 	}
 	new[i + j] = NULL;
-	free(arr);
+	ft_free_arr(arr);
 	return (new);
 }

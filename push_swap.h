@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/26 11:26:07 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 10:54:09 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,5 +84,6 @@ void				ft_dlstassign_index(t_dlist **stack, int *arr, int lstsize);
 void				set_total(struct s_opcount *operations);
 void				print_bench(struct s_opcount *operations);
 int					find_max_index(t_dlist **stack, int root, int size, int relative);
+void				ft_free_arr(char **arr);
 
 #endif
