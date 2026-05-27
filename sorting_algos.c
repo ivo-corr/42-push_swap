@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_algos.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 11:10:56 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 12:06:36 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
 }
 
 void	ft_adaptive(t_dlist **stack_a, int disorder, int bench,
-			struct s_opcount *operations)
+		struct s_opcount *operations)
 {
 	if (disorder < 2000)
 		ft_simple(stack_a, bench, operations);
@@ -47,7 +47,6 @@ void	ft_sorting_algorithm(t_dlist **stack_a, int disorder, int strategy,
 	struct s_opcount	operations;
 
 	operations = (struct s_opcount){0};
-	// set all elements to 0. Pass the array to every function. Write somewhere which operation coresponds to each index.
 	if (bench == 1)
 		ft_print_disorder(disorder);
 	if (strategy == 0 || strategy == 4)

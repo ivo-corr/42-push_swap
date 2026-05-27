@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils_1.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:59:50 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 11:32:19 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 12:12:04 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_error(void)
 	write(2, "Error\n", 7);
 }
 
-void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
+void	ft_duplicate_check(t_dlist **stack_a, int *nbr, char **argv)
 {
 	t_dlist	*i;
 
@@ -28,6 +28,7 @@ void	ft_duplicate_check(t_dlist **stack_a, int *nbr)
 		{
 			ft_error();
 			ft_dlstclear(stack_a, free);
+			ft_free_arr(argv);
 			exit(1);
 		}
 		i = i->next;
@@ -80,34 +81,31 @@ int	ft_integer_check(char *nptr)
 	return (1);
 }
 
-char	**arr_merge(char **arr, char **el)
+char	**arr_merge(char **elements, char **add)
 {
 	int		i;
 	int		j;
 	char	**new;
 
-	i = 0;
-	j = 0;
-	while (arr && arr[i])
-		i++;
-	while (el && el[j])
-		j++;
+	i = ft_arr_size(elements);
+	j = ft_arr_size(add);
 	new = malloc((size_t)(i + j + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
 	i = 0;
 	j = 0;
-	while (arr && arr[i])
+	while (elements && elements[i])
 	{
-		new[i] = ft_strdup(arr[i]);
+		new[i] = elements[i];
 		i++;
 	}
-	while (el && el[j])
+	while (add && add[j])
 	{
-		new[i + j] = ft_strdup(el[j]);
+		new[i + j] = add[j];
 		j++;
 	}
 	new[i + j] = NULL;
-	ft_free_arr(arr);
+	free(elements);
+	free(add);
 	return (new);
 }
