@@ -3,14 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils_2.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 14:12:02 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 11:14:04 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 12:01:19 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ft_arr_size(char **elements)
+{
+	int	i;
+
+	i = 0;
+	while (elements && elements[i])
+		i++;
+	return (i);
+}
 
 void	ft_free_arr(char **arr)
 {

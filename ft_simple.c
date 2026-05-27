@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 13:02:59 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 10:53:20 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/27 12:08:08 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ void	ft_simple(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		r_stack(stack_a, 'a', operations);
 		rotations++;
 		(*operations).total += (*operations).ra;
-		// ft_printdlist(stack_a);
 		disorder = ft_disorder(stack_a);
 	}
 	if (bench == 1)

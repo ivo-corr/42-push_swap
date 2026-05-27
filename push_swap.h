@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 10:54:09 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 12:12:29 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,21 +19,20 @@
 
 # define PUSH_SWAP_H
 
-# define TOTAL sa + sb + ss + pa + pb + ra +
-struct s_opcount
+struct				s_opcount
 {
-	int	sa;
-	int	sb;
-	int	ss;
-	int	pa;
-	int	pb;
-	int	ra;
-	int	rb;
-	int	rr;
-	int	rra;
-	int	rrb;
-	int	rrr;
-	int	total;
+	int				sa;
+	int				sb;
+	int				ss;
+	int				pa;
+	int				pb;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+	int				total;
 };
 
 typedef struct s_dlist
@@ -52,7 +51,7 @@ int					ft_printf(const char *str, ...);
 int					ft_dlstsize(t_dlist *lst);
 void				ft_dlstclear(t_dlist **lst, void (*del)(void *));
 int					ft_integer_check(char *str);
-void				ft_duplicate_check(t_dlist **stack_a, int *nbr);
+void				ft_duplicate_check(t_dlist **stack_a, int *nbr, char **argv);
 void				ft_error(void);
 void				s(t_dlist **stack_a, char c, struct s_opcount *operations);
 int					ft_disorder(t_dlist **stack_a);
@@ -83,7 +82,9 @@ int					ft_sqrt(int n);
 void				ft_dlstassign_index(t_dlist **stack, int *arr, int lstsize);
 void				set_total(struct s_opcount *operations);
 void				print_bench(struct s_opcount *operations);
-int					find_max_index(t_dlist **stack, int root, int size, int relative);
+int					find_max_index(t_dlist **stack, int root, int size,
+						int relative);
 void				ft_free_arr(char **arr);
+int					ft_arr_size(char **elements);
 
 #endif
