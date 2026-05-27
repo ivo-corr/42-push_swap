@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/27 10:56:11 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/27 12:15:30 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,25 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 	}
 }
 
+int	check_backwards(t_dlist **stack, int root, int relative, int maxmax)
+{
+	int			moves;
+	t_dlist		*node;
 
+	moves = relative;
+	while (moves > 0)
+	{
+		if ((node)->index == maxmax)
+		{
+			(*stack)->prev->next = NULL;
+			(*stack)->prev = NULL;
+			return (moves - relative);
+		}
+		node = node->prev;
+		moves--;
+	}
+	return (relative - 1);
+}
 
 int	find_max_index(t_dlist **stack, int root, int size, int relative)
 {
@@ -94,18 +112,9 @@ int	find_max_index(t_dlist **stack, int root, int size, int relative)
 	node = *stack;
 	(node)->prev = ft_dlstlast(node);
 	ft_dlstlast(node)->next = node;
-	moves = relative;
-	while (moves > 0)
-	{
-		if ((node)->index == maxmax)
-		{
-			(*stack)->prev->next = NULL;
-			(*stack)->prev = NULL;
-			return (moves - relative);
-		}
-		node = node->prev;
-		moves--;
-	}
+	moves = check_backwards(stack, root, relative, maxmax);
+	if (moves == relative - 1)
+		return (moves);
 	while (moves < size)
 	{
 		if ((node)->index == maxmax)
