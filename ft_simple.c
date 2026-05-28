@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 13:02:59 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 16:29:57 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 17:36:22 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,5 @@ void	ft_simple(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		ft_putstr_fd("[bench] strategy: Simple / O(n^2)", 2);
 		print_bench(operations);
 	}
+	free(stack_b);
 }
