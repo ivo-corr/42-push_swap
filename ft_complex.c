@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 15:06:50 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/28 17:51:50 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/28 17:54:37 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	int		i;
 	int		j;
 	int		lstsize;
-	int		disorder;
 
+	(void)bench;
 	lstsize = ft_dlstsize(*stack_a);
 	normalize(stack_a, lstsize);
 	j = 0;
@@ -55,7 +55,6 @@ void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
 			p(stack_a, stack_b, 'a', operations);
 		j++;
 	}
-	ft_printdlist(stack_a);
 	ft_dlstclear(stack_b, free);
 }
 
