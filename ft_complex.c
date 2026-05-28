@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 15:06:50 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/28 17:54:37 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/28 18:01:54 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,15 @@ static void	normalize(t_dlist **stack_a, int lstsize)
 	arr = ft_bubble_sort(stack_a, lstsize);
 	ft_dlstassign_index(stack_a, arr, lstsize);
 	free(arr);
+}
+
+void	c_print_bench(int bench, struct s_opcount *operations)
+{
+	if (bench == 1)
+	{
+		ft_putstr_fd("[bench] strategy: Complex / O(nlogn)", 2);
+		print_bench(operations);
+	}
 }
 
 void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
@@ -55,6 +64,7 @@ void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
 			p(stack_a, stack_b, 'a', operations);
 		j++;
 	}
+	c_print_bench(bench, operations);
 	ft_dlstclear(stack_b, free);
 }
 
