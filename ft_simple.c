@@ -6,33 +6,11 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 13:02:59 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 16:21:12 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:29:57 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	search_loops(t_dlist *node, int min, int size, int relative)
-{
-	int	moves;
-
-	moves = relative;
-	while (moves > 0)
-	{
-		if (node->index == min)
-			return (moves - relative);
-		node = node->prev;
-		moves--;
-	}
-	while (moves < size)
-	{
-		if (node->index == min)
-			return (moves - relative);
-		node = node->next;
-		moves++;
-	}
-	return (-1);
-}
 
 static int	find_min_index(t_dlist **stack, int size, int relative)
 {

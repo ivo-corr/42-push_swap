@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 14:12:02 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 15:58:13 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:23:15 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,34 @@ int	ft_sqrt(int n)
 	if ((r * r) > n)
 		r--;
 	return (r);
+}
+
+int	*ft_bubble_sort(t_dlist **stack_a, int size)
+{
+	int	*arr;
+	int	i;
+	int	swaps;
+	int	temp;
+
+	arr = ft_lst_to_arr(stack_a);
+	swaps = 1;
+	while (swaps > 0)
+	{
+		i = 0;
+		swaps = 0;
+		while (i < size - 1)
+		{
+			if (arr[i] > arr[i + 1])
+			{
+				temp = arr[i];
+				arr[i] = arr[i + 1];
+				arr[i + 1] = temp;
+				swaps++;
+			}
+			i++;
+		}
+	}
+	return (arr);
 }
 
 void	print_bench(struct s_opcount *operations)

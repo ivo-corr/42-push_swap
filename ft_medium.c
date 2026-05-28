@@ -6,13 +6,13 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 15:37:23 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:26:44 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	*ft_lst_to_arr(t_dlist **stack_a)
+int	*ft_lst_to_arr(t_dlist **stack_a)
 {
 	int		*arr;
 	int		i;
@@ -30,32 +30,22 @@ static int	*ft_lst_to_arr(t_dlist **stack_a)
 	return (arr);
 }
 
-int	*ft_bubble_sort(t_dlist **stack_a, int size)
+static int	find_max_index(t_dlist **stack, int root, int size, int relative)
 {
-	int	*arr;
-	int	i;
-	int	swaps;
-	int	temp;
+	int			maxmax;
+	static int	calls = -1;
+	t_dlist		*node;
+	int			result;
 
-	arr = ft_lst_to_arr(stack_a);
-	swaps = 1;
-	while (swaps > 0)
-	{
-		i = 0;
-		swaps = 0;
-		while (i < size - 1)
-		{
-			if (arr[i] > arr[i + 1])
-			{
-				temp = arr[i];
-				arr[i] = arr[i + 1];
-				arr[i + 1] = temp;
-				swaps++;
-			}
-			i++;
-		}
-	}
-	return (arr);
+	calls++;
+	maxmax = (root * root) - 1 - calls;
+	node = *stack;
+	node->prev = ft_dlstlast(node);
+	ft_dlstlast(node)->next = node;
+	result = search_loops(node, maxmax, size, relative);
+	(*stack)->prev->next = NULL;
+	(*stack)->prev = NULL;
+	return (result);
 }
 
 static void	ft_sort_bucket(t_dlist **stack_a, t_dlist **stack_b,
@@ -88,10 +78,10 @@ static void	ft_sort_bucket(t_dlist **stack_a, t_dlist **stack_b,
 }
 
 static void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
-			struct s_opcount *operations, int root)
+		struct s_opcount *operations, int root)
 {
-	int		i;
-	int		push;
+	int	i;
+	int	push;
 
 	i = 0;
 	while (i < root)
@@ -99,8 +89,8 @@ static void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
 		push = 0;
 		while (push < root)
 		{
-			if ((*stack_a)->index >= (root * i)
-				&& (*stack_a)->index < (root * (i + 1)))
+			if ((*stack_a)->index >= (root * i) && (*stack_a)->index < (root
+					* (i + 1)))
 			{
 				p(stack_a, stack_b, 'b', operations);
 				push++;

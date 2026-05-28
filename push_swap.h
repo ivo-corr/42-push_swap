@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 15:37:47 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:27:20 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,9 @@ void				ft_dlstassign_index(t_dlist **stack, int *arr, int lstsize);
 void				set_total(struct s_opcount *operations);
 void				print_bench(struct s_opcount *operations);
 int					*ft_bubble_sort(t_dlist **stack_a, int size);
-int					find_max_index(t_dlist **stack, int root, int size,
+int					search_loops(t_dlist *node, int maxmax, int size,
 						int relative);
+int					*ft_lst_to_arr(t_dlist **stack_a);
 void				ft_free_arr(char **arr);
 int					ft_arr_size(char **elements);
 

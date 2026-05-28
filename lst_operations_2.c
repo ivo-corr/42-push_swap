@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/28 14:56:17 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:24:48 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 	}
 }
 
-static int	search_loops(t_dlist *node, int maxmax, int size, int relative)
+int	search_loops(t_dlist *node, int maxmax, int size, int relative)
 {
 	int	moves;
 
@@ -100,22 +100,4 @@ static int	search_loops(t_dlist *node, int maxmax, int size, int relative)
 		moves++;
 	}
 	return (-1);
-}
-
-int	find_max_index(t_dlist **stack, int root, int size, int relative)
-{
-	int			maxmax;
-	static int	calls = -1;
-	t_dlist		*node;
-	int			result;
-
-	calls++;
-	maxmax = (root * root) - 1 - calls;
-	node = *stack;
-	node->prev = ft_dlstlast(node);
-	ft_dlstlast(node)->next = node;
-	result = search_loops(node, maxmax, size, relative);
-	(*stack)->prev->next = NULL;
-	(*stack)->prev = NULL;
-	return (result);
 }
