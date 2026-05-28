@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 10:57:20 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/28 15:37:23 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static int	*ft_lst_to_arr(t_dlist **stack_a)
 	return (arr);
 }
 
-static int	*ft_bubble_sort(t_dlist **stack_a, int size)
+int	*ft_bubble_sort(t_dlist **stack_a, int size)
 {
 	int	*arr;
 	int	i;
@@ -87,7 +87,7 @@ static void	ft_sort_bucket(t_dlist **stack_a, t_dlist **stack_b,
 	}
 }
 
-void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
+static void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
 			struct s_opcount *operations, int root)
 {
 	int		i;

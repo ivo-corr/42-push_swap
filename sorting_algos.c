@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 12:06:36 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:15:15 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,17 @@ void	ft_sorting_algorithm(t_dlist **stack_a, int disorder, int strategy,
 	operations = (struct s_opcount){0};
 	if (bench == 1)
 		ft_print_disorder(disorder);
+	if (ft_dlstsize(*stack_a) < 3)
+	{
+		if (*(int *)(*stack_a)->content > *(int *)(*stack_a)->next->content)
+			s(stack_a, 'a', &operations);
+		if (bench == 1)
+		{
+			ft_putstr_fd("[bench] strategy: No strategy", 2);
+			print_bench(&operations);
+		}
+		exit (1);
+	}
 	if (strategy == 0 || strategy == 4)
 		ft_adaptive(stack_a, disorder, bench, &operations);
 	else if (strategy == 1)

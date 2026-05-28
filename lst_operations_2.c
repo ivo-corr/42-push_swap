@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/27 13:58:25 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 14:56:17 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ t_dlist	*ft_dlstindex(t_dlist **stack, int i)
 void	ft_dlstadd_front(t_dlist **lst, t_dlist *new)
 {
 	if (*lst == NULL)
-	{	
+	{
 		*lst = new;
 		(*lst)->next = NULL;
 	}
@@ -80,40 +80,42 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 	}
 }
 
-int	find_max_index(t_dlist **stack, int root, int size, int relative)
+static int	search_loops(t_dlist *node, int maxmax, int size, int relative)
 {
-	int			maxmax;
-	static int	calls = -1;	
-	int			moves;
-	t_dlist		*node;
+	int	moves;
 
-	calls++;
-	maxmax = (root * root) - 1 - calls;
-	node = *stack;
-	(node)->prev = ft_dlstlast(node);
-	ft_dlstlast(node)->next = node;
 	moves = relative;
 	while (moves > 0)
 	{
-		if ((node)->index == maxmax)
-		{
-			(*stack)->prev->next = NULL;
-			(*stack)->prev = NULL;
+		if (node->index == maxmax)
 			return (moves - relative);
-		}
 		node = node->prev;
 		moves--;
 	}
 	while (moves < size)
 	{
-		if ((node)->index == maxmax)
-		{
-			(*stack)->prev->next = NULL;
-			(*stack)->prev = NULL;
+		if (node->index == maxmax)
 			return (moves - relative);
-		}
 		node = node->next;
 		moves++;
 	}
 	return (-1);
+}
+
+int	find_max_index(t_dlist **stack, int root, int size, int relative)
+{
+	int			maxmax;
+	static int	calls = -1;
+	t_dlist		*node;
+	int			result;
+
+	calls++;
+	maxmax = (root * root) - 1 - calls;
+	node = *stack;
+	node->prev = ft_dlstlast(node);
+	ft_dlstlast(node)->next = node;
+	result = search_loops(node, maxmax, size, relative);
+	(*stack)->prev->next = NULL;
+	(*stack)->prev = NULL;
+	return (result);
 }
