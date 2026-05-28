@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/28 13:11:21 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/28 16:36:42 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,38 +80,22 @@ void	ft_dlstassign_index(t_dlist **stack, int *arr, int size)
 	}
 }
 
-int	find_max_index(t_dlist **stack, int root, int size, int relative)
+int	search_loops(t_dlist *node, int maxmax, int size, int relative)
 {
-	int			maxmax;
-	static int	calls = -1;	
-	int			moves;
-	t_dlist		*node;
+	int	moves;
 
-	calls++;
-	maxmax = (root * root) - 1 - calls;
-	node = *stack;
-	(node)->prev = ft_dlstlast(node);
-	ft_dlstlast(node)->next = node;
 	moves = relative;
 	while (moves > 0)
 	{
-		if ((node)->index == maxmax)
-		{
-			(*stack)->prev->next = NULL;
-			(*stack)->prev = NULL;
+		if (node->index == maxmax)
 			return (moves - relative);
-		}
 		node = node->prev;
 		moves--;
 	}
 	while (moves < size)
 	{
-		if ((node)->index == maxmax)
-		{
-			(*stack)->prev->next = NULL;
-			(*stack)->prev = NULL;
+		if (node->index == maxmax)
 			return (moves - relative);
-		}
 		node = node->next;
 		moves++;
 	}
