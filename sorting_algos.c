@@ -3,21 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_algos.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/27 12:06:36 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/28 16:23:43 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	ft_complex(t_dlist **stack_a, int bench, struct s_opcount *operations)
-{
-	(void)stack_a;
-	(void)bench;
-	(void)operations;
-}
 
 void	ft_adaptive(t_dlist **stack_a, int disorder, int bench,
 		struct s_opcount *operations)
