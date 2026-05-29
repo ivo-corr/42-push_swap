@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_1.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 13:58:23 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 18:23:03 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,6 @@ void	p(t_dlist **stack_a, t_dlist **stack_b, char c,
 		if (operations)
 			(*operations).pb++;
 	}
-	if ((*operations).bench == 0)
+	if (operations && (*operations).bench == 0)
 		ft_printf("p%c\n", c);
 }
