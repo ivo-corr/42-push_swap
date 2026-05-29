@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 14:17:36 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 18:07:07 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	int		i;
 	int		disorder;
 	t_dlist	**stack_a;
+	t_dlist	*node;
 
 	stack_a = malloc(sizeof(t_dlist *));
 	*stack_a = NULL;
@@ -50,7 +51,8 @@ static void	populate_stack(char **argv, int strategy, int bench)
 			return (ft_dlstclear(stack_a, free), ft_free_arr(argv), ft_error());
 		nbr = ft_atoi(argv[i]);
 		ft_duplicate_check(stack_a, &nbr, argv);
-		ft_dlstadd_back(stack_a, ft_dlstnew(&nbr));
+		node = ft_dlstnew(&nbr);
+		ft_dlstadd_back(stack_a, node);
 		i++;
 	}
 	ft_free_arr(argv);
@@ -83,31 +85,31 @@ static char	**create_elements(char **argv, int i)
 	return (elements);
 }
 
-int	main(int argc, char **argv)
-{
-	int		i;
-	int		strategy;
-	int		bench;
-	char	**elements;
+// int	main(int argc, char **argv)
+// {
+// 	int		i;
+// 	int		strategy;
+// 	int		bench;
+// 	char	**elements;
 
-	i = 1;
-	strategy = 0;
-	bench = 0;
-	if (argc <= 1)
-		return (0);
-	while (argv[i] && i < 3)
-	{
-		if (!strategy)
-			strategy = ft_strategy_recognition(argv[i]);
-		if (!bench)
-			bench = ft_benchmark_mode(argv[i]);
-		i++;
-	}
-	if (!strategy && !bench)
-		i = 1;
-	else if ((!strategy && bench) || (strategy && !bench))
-		i = 2;
-	elements = create_elements(argv, i);
-	populate_stack(elements, strategy, bench);
-	return (0);
-}
+// 	i = 1;
+// 	strategy = 0;
+// 	bench = 0;
+// 	if (argc <= 1)
+// 		return (0);
+// 	while (argv[i] && i < 3)
+// 	{
+// 		if (!strategy)
+// 			strategy = ft_strategy_recognition(argv[i]);
+// 		if (!bench)
+// 			bench = ft_benchmark_mode(argv[i]);
+// 		i++;
+// 	}
+// 	if (!strategy && !bench)
+// 		i = 1;
+// 	else if ((!strategy && bench) || (strategy && !bench))
+// 		i = 2;
+// 	elements = create_elements(argv, i);
+// 	populate_stack(elements, strategy, bench);
+// 	return (0);
+// }
