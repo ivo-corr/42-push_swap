@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 11:31:17 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 14:17:36 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,10 +79,7 @@ static char	**create_elements(char **argv, int i)
 		i++;
 	}
 	if (!elements)
-	{
-		ft_error();
 		exit(1);
-	}
 	return (elements);
 }
 

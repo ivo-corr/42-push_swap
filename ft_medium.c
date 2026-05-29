@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 16:08:45 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 16:26:44 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 14:28:23 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ static void	push_buckets(t_dlist **stack_a, t_dlist **stack_b,
 	}
 }
 
-void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
+void	ft_medium(t_dlist **stack_a, struct s_opcount *operations)
 {
 	int		*arr;
 	int		root;
@@ -123,7 +123,7 @@ void	ft_medium(t_dlist **stack_a, int bench, struct s_opcount *operations)
 	i = 0;
 	while (i++ < root)
 		ft_sort_bucket(stack_a, stack_b, operations, root);
-	if (bench == 1)
+	if ((*operations).bench == 1)
 	{
 		ft_putstr_fd("[bench] strategy: Medium / O(n√n)", 2);
 		print_bench(operations);

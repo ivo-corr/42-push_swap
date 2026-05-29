@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   operations_2.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/25 10:21:35 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/29 14:00:35 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	r_stack(t_dlist **lst, char c,
-			struct s_opcount *operations)
+void	r_stack(t_dlist **lst, char c, struct s_opcount *operations)
 {
 	t_dlist	*first;
 	t_dlist	*last;
@@ -27,21 +26,22 @@ void	r_stack(t_dlist **lst, char c,
 	first->next = NULL;
 	if (c == 'a')
 	{
-		write(1, "ra\n", 3);
+		if ((*operations).bench == 0)
+			write(1, "ra\n", 3);
 		if (operations)
 			(*operations).ra++;
 	}
 	else if (c == 'b')
 	{
-		write(1, "rb\n", 3);
+		if ((*operations).bench == 0)
+			write(1, "rb\n", 3);
 		if (operations)
 			(*operations).rb++;
 	}
 	return ;
 }
 
-void	rr_stack(t_dlist **lst, char c,
-			struct s_opcount *operations)
+void	rr_stack(t_dlist **lst, char c, struct s_opcount *operations)
 {
 	t_dlist	*first;
 	t_dlist	*last;
@@ -55,13 +55,15 @@ void	rr_stack(t_dlist **lst, char c,
 	(*lst)->prev = NULL;
 	if (c == 'a')
 	{
-		write(1, "rra\n", 4);
+		if ((*operations).bench == 0)
+			write(1, "rra\n", 4);
 		if (operations)
 			(*operations).rra++;
 	}
 	else if (c == 'b')
 	{
-		write(1, "rrb\n", 4);
+		if ((*operations).bench == 0)
+			write(1, "rrb\n", 4);
 		if (operations)
 			(*operations).rrb++;
 	}
@@ -69,31 +71,32 @@ void	rr_stack(t_dlist **lst, char c,
 }
 
 void	r_both(t_dlist **stack_a, t_dlist **stack_b,
-			struct s_opcount *operations)
+		struct s_opcount *operations)
 {
 	r_stack(stack_a, '/', NULL);
 	r_stack(stack_b, '/', NULL);
-	write(1, "rr\n", 3);
+	if ((*operations).bench == 0)
+		write(1, "rr\n", 3);
 	if (operations)
 		(*operations).rr++;
 }
 
 void	rr_both(t_dlist **stack_a, t_dlist **stack_b,
-			struct s_opcount *operations)
+		struct s_opcount *operations)
 {
 	rr_stack(stack_a, '/', NULL);
 	rr_stack(stack_b, '/', NULL);
-	write(1, "rrr\n", 4);
+	if ((*operations).bench == 0)
+		write(1, "rrr\n", 4);
 	if (operations)
 		(*operations).rrr++;
 }
 
 void	set_total(struct s_opcount *operations)
 {
-	operations->total = operations->sa + operations->sb
-		+ operations->ss + operations->pa + operations->pb + operations->ra
-		+ operations->rb + operations->rr + operations->rra
-		+ operations->rrb + operations->rrr;
+	operations->total = operations->sa + operations->sb + operations->ss
+		+ operations->pa + operations->pb + operations->ra + operations->rb
+		+ operations->rr + operations->rra + operations->rrb + operations->rrr;
 }
 // int main(void)
 // {

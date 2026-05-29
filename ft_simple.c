@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 13:02:59 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 11:33:14 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 14:08:47 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,5 +81,4 @@ void	ft_simple(t_dlist **stack_a, int bench, struct s_opcount *operations)
 		ft_putstr_fd("[bench] strategy: Simple / O(n^2)", 2);
 		print_bench(operations);
 	}
-	free(stack_b);
 }

@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:27 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 16:27:20 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 14:11:54 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ struct				s_opcount
 	int				rrb;
 	int				rrr;
 	int				total;
+	int				bench;
 };
 
 typedef struct s_dlist
@@ -71,12 +72,10 @@ void				rr_both(t_dlist **stack_a, t_dlist **stack_b,
 t_dlist				*ft_dlstindex(t_dlist **stack, int i);
 void				ft_simple(t_dlist **stack_a, int bench,
 						struct s_opcount *operations);
-void				ft_adaptive(t_dlist **stack_a, int disorder, int bench,
+void				ft_adaptive(t_dlist **stack_a, int disorder,
 						struct s_opcount *operations);
-void				ft_complex(t_dlist **stack_a, int bench,
-						struct s_opcount *operations);
-void				ft_medium(t_dlist **stack_a, int bench,
-						struct s_opcount *operations);
+void				ft_complex(t_dlist **stack_a, struct s_opcount *operations);
+void				ft_medium(t_dlist **stack_a, struct s_opcount *operations);
 void				ft_sorting_algorithm(t_dlist **stack_a, int disorder,
 						int strategy, int bench);
 int					ft_sqrt(int n);
