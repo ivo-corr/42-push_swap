@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:44:31 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/28 16:18:50 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/29 11:31:17 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ static void	populate_stack(char **argv, int strategy, int bench)
 	int		disorder;
 	t_dlist	**stack_a;
 
-	if (ft_arr_size(argv) < 2)
-		exit(1);
 	stack_a = malloc(sizeof(t_dlist *));
 	*stack_a = NULL;
 	i = 0;
@@ -79,6 +77,11 @@ static char	**create_elements(char **argv, int i)
 		}
 		elements = arr_merge(elements, add);
 		i++;
+	}
+	if (!elements)
+	{
+		ft_error();
+		exit(1);
 	}
 	return (elements);
 }
