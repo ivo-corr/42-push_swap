@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 18:32:49 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/31 08:18:30 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	r_stack(t_dlist **lst, char c, struct s_opcount *operations)
 	t_dlist	*first;
 	t_dlist	*last;
 
+	if (ft_dlstsize(*lst) < 2)
+		return ;
 	first = (*lst);
 	last = ft_dlstlast(*lst);
 	(*lst) = first->next;
@@ -24,19 +26,17 @@ void	r_stack(t_dlist **lst, char c, struct s_opcount *operations)
 	last->next = first;
 	first->prev = last;
 	first->next = NULL;
-	if (c == 'a')
+	if (operations && c == 'a')
 	{
 		if (operations && (*operations).bench == 0)
 			write(1, "ra\n", 3);
-		if (operations)
-			(*operations).ra++;
+		(*operations).ra++;
 	}
-	else if (c == 'b')
+	else if (operations && c == 'b')
 	{
 		if (operations && (*operations).bench == 0)
 			write(1, "rb\n", 3);
-		if (operations)
-			(*operations).rb++;
+		(*operations).rb++;
 	}
 	return ;
 }
@@ -46,6 +46,8 @@ void	rr_stack(t_dlist **lst, char c, struct s_opcount *operations)
 	t_dlist	*first;
 	t_dlist	*last;
 
+	if (ft_dlstsize(*lst) < 2)
+		return ;
 	first = (*lst);
 	last = ft_dlstlast(*lst);
 	last->next = first;
@@ -53,19 +55,17 @@ void	rr_stack(t_dlist **lst, char c, struct s_opcount *operations)
 	last->prev->next = NULL;
 	(*lst) = last;
 	(*lst)->prev = NULL;
-	if (c == 'a')
+	if (operations && c == 'a')
 	{
-		if ((*operations).bench == 0)
+		if (operations && (*operations).bench == 0)
 			write(1, "rra\n", 4);
-		if (operations)
-			(*operations).rra++;
+		(*operations).rra++;
 	}
-	else if (c == 'b')
+	else if (operations && c == 'b')
 	{
-		if ((*operations).bench == 0)
+		if (operations && (*operations).bench == 0)
 			write(1, "rrb\n", 4);
-		if (operations)
-			(*operations).rrb++;
+		(*operations).rrb++;
 	}
 	return ;
 }
@@ -75,7 +75,7 @@ void	r_both(t_dlist **stack_a, t_dlist **stack_b,
 {
 	r_stack(stack_a, '/', NULL);
 	r_stack(stack_b, '/', NULL);
-	if ((*operations).bench == 0)
+	if (operations && (*operations).bench == 0)
 		write(1, "rr\n", 3);
 	if (operations)
 		(*operations).rr++;
@@ -86,7 +86,7 @@ void	rr_both(t_dlist **stack_a, t_dlist **stack_b,
 {
 	rr_stack(stack_a, '/', NULL);
 	rr_stack(stack_b, '/', NULL);
-	if ((*operations).bench == 0)
+	if (operations && (*operations).bench == 0)
 		write(1, "rrr\n", 4);
 	if (operations)
 		(*operations).rrr++;

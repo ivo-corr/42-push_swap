@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 18:23:03 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/31 08:12:38 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,24 @@ void	s(t_dlist **stack, char c,
 		(*stack)->next = tmp;
 		(*stack)->prev->prev = NULL;
 		(*stack)->prev->next = (*stack);
+		*stack = (*stack)->prev;
 	}
-	*stack = (*stack)->prev;
-	if ((*operations).bench == 0)
+	if (operations && (*operations).bench == 0)
 		ft_printf("s%c\n", c);
 	if (operations && c == 'a')
 		(*operations).sa++;
 	else if (operations && c == 'b')
+		(*operations).sb++;
+}
+
+void	ss(t_dlist **stack_a, t_dlist **stack_b,
+			struct s_opcount *operations)
+{
+	s(stack_a, 'a', NULL);
+	s(stack_b, 'b', NULL);
+	if (operations && (*operations).bench == 0)
+		ft_printf("ss%c\n");
+	if (operations)
 		(*operations).sb++;
 }
 
