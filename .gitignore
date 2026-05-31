@@ -3,3 +3,5 @@
 *.a
 *.txt
 push_swap
+checker
+checker_linux

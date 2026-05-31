@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/29 15:39:41 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/31 08:02:39 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/31 09:21:21 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static t_dlist	**populate_stack(char **argv)
 		ft_duplicate_check(stack_a, &nbr, argv);
 		node = ft_dlstnew(&nbr);
 		if (!node)
-			return (NULL);
+			return (ft_clear_memory(stack_a, NULL, NULL), NULL);
 		ft_dlstadd_back(stack_a, node);
 		i++;
 	}
@@ -47,15 +47,15 @@ int	main(int argc, char **argv)
 	t_dlist	**stack_a;
 	t_dlist	**ops;
 
-	ops = malloc(sizeof(t_dlist *));
-	*ops = NULL;
 	if (argc < 2)
 		return (-1);
+	ops = malloc(sizeof(t_dlist *));
+	*ops = NULL;
 	stack_a = populate_stack(argv);
 	if (!stack_a)
-		return (-1);
-	ft_printdlist(stack_a);
-	read_ops(buff, ops);
-	ft_printdlist(ops);
+		return (ft_clear_memory(stack_a, NULL, ops), -1);
+	if (read_ops(buff, ops) == -1)
+		return (ft_clear_memory(stack_a, NULL, ops), -1);
 	operate_list(stack_a, ops);
+	ft_clear_memory(stack_a, NULL, ops);
 }

@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/31 07:58:20 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/31 08:12:57 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/31 09:23:58 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,7 @@ void	operate_list(t_dlist **stack_a, t_dlist **ops)
 	t_dlist	*node;
 
 	stack_b = malloc(sizeof(t_dlist *));
+	*stack_b = NULL;
 	node = *ops;
 	while (node)
 	{
@@ -81,6 +82,7 @@ void	operate_list(t_dlist **stack_a, t_dlist **ops)
 		ft_printf("OK");
 	else
 		ft_printf("KO");
+	ft_clear_memory(stack_a, stack_b, ops);
 	exit(0);
 }
 
@@ -88,7 +90,6 @@ int	read_ops(char buff[4], t_dlist **ops)
 {
 	t_dlist	*node;
 	int		op_num;
-
 
 	while (read(1, buff, 4))
 	{
@@ -103,4 +104,14 @@ int	read_ops(char buff[4], t_dlist **ops)
 		ft_dlstadd_back(ops, node);
 	}
 	return (0);
+}
+
+void	ft_clear_memory(t_dlist **stack_a, t_dlist **stack_b, t_dlist **ops)
+{
+	if (stack_a)
+		ft_dlstclear(stack_a, free);
+	if (stack_b)
+		ft_dlstclear(stack_b, free);
+	if (ops)
+		ft_dlstclear(ops, free);
 }
