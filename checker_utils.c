@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/31 07:58:20 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/31 09:23:58 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/31 09:28:58 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,9 +79,9 @@ void	operate_list(t_dlist **stack_a, t_dlist **ops)
 		node = node->next;
 	}
 	if (!(*stack_b) && ft_disorder(stack_a) == 0)
-		ft_printf("OK");
+		ft_printf("OK\n");
 	else
-		ft_printf("KO");
+		ft_printf("KO\n");
 	ft_clear_memory(stack_a, stack_b, ops);
 	exit(0);
 }

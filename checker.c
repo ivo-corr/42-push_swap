@@ -6,7 +6,7 @@
 /*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/29 15:39:41 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/31 09:21:21 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/05/31 09:37:26 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static t_dlist	**populate_stack(char **argv)
 		{
 			ft_dlstclear(stack_a, free);
 			ft_error();
-			return (NULL);
+			return (ft_clear_memory(stack_a, NULL, NULL), NULL);
 		}
 		nbr = ft_atoi(argv[i]);
 		ft_duplicate_check(stack_a, &nbr, argv);
@@ -51,6 +51,8 @@ int	main(int argc, char **argv)
 		return (-1);
 	ops = malloc(sizeof(t_dlist *));
 	*ops = NULL;
+	// i am getting a memory leak only when i input [ra, sa, rra] for  1 3 2 but not in other cases
+	// also when duplicate_check fails we have double frees, and when ft_integer_check fails we have double frees
 	stack_a = populate_stack(argv);
 	if (!stack_a)
 		return (ft_clear_memory(stack_a, NULL, ops), -1);

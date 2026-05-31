@@ -3,19 +3,41 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_algos.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:47:53 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/29 14:42:19 by drezan           ###   ########.fr       */
+/*   Updated: 2026/05/31 09:51:08 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+void	ft_sort_three(t_dlist **stack_a, struct s_opcount *operations)
+{
+	if (*(int *)(*stack_a)->content > *(int *)(*stack_a)->next->content)
+		s(stack_a, 'a', operations);
+	if (*(int *)(*stack_a)->next->content >
+			*(int *)(*stack_a)->next->next->content)
+	{
+		r_stack(stack_a, 'a', operations);
+		s(stack_a, 'a', operations);
+		rr_stack(stack_a, 'a', operations);
+	}
+	if (*(int *)(*stack_a)->content > *(int *)(*stack_a)->next->content)
+		s(stack_a, 'a', operations);
+	if (operations->bench == 1)
+	{
+		ft_putstr_fd("[bench] strategy: Adaptive", 2);
+		print_bench(operations);
+	}
+}
+
 void	ft_adaptive(t_dlist **stack_a, int disorder,
 		struct s_opcount *operations)
 {
-	if (disorder < 2000)
+	if (ft_dlstsize(*stack_a) == 3)
+		ft_sort_three(stack_a, operations);
+	else if (disorder < 2000)
 		ft_simple(stack_a, (*operations).bench, operations);
 	else if (disorder >= 2000 && disorder < 5000)
 		ft_medium(stack_a, operations);
