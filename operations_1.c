@@ -3,14 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   operations_1.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
+/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/06/01 15:07:45 by drezan           ###   ########.fr       */
+/*   Updated: 2026/06/01 15:43:03 by icorrale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	special_s(t_dlist **stack)
+{
+	t_dlist	*first;
+	t_dlist	*second;
+
+	first = *stack;
+	second = (*stack)->next;
+	first->next = NULL;
+	first->prev = second;
+	second->next = first;
+	second->prev = NULL;
+	*stack = second;
+}
 
 void	s(t_dlist **stack, char c,
 			struct s_opcount *operations)
@@ -18,7 +32,9 @@ void	s(t_dlist **stack, char c,
 	t_dlist	*first;
 	t_dlist	*second;
 
-	if (ft_dlstsize(*stack) >= 2)
+	if (ft_dlstsize(*stack) == 2)
+		special_s(stack);
+	else if (ft_dlstsize(*stack) >= 2)
 	{
 		first = *stack;
 		second = (*stack)->next;
