@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_1.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/31 08:12:38 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/06/01 15:07:45 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,19 @@
 void	s(t_dlist **stack, char c,
 			struct s_opcount *operations)
 {
-	t_dlist	*tmp;
+	t_dlist	*first;
+	t_dlist	*second;
 
 	if (ft_dlstsize(*stack) >= 2)
 	{
-		tmp = (*stack)->next->next;
-		(*stack)->prev = (*stack)->next;
-		(*stack)->next = tmp;
-		(*stack)->prev->prev = NULL;
-		(*stack)->prev->next = (*stack);
-		*stack = (*stack)->prev;
+		first = *stack;
+		second = (*stack)->next;
+		first->next = second->next;
+		second->next->prev = first;
+		first->prev = second;
+		second->next = first;
+		second->prev = NULL;
+		*stack = second;
 	}
 	if (operations && (*operations).bench == 0)
 		ft_printf("s%c\n", c);

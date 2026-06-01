@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lst_operations_2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:01:09 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/28 16:36:42 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/06/01 15:29:50 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_dlstclear(t_dlist **lst, void (*del)(void *))
 	t_dlist	*node;
 	t_dlist	*tmp;
 
-	if (*lst != NULL)
+	if (lst && *lst)
 	{
 		node = *lst;
 		while (node)

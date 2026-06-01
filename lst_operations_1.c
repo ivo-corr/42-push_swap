@@ -6,7 +6,7 @@
 /*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 15:33:14 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/22 15:03:54 by drezan           ###   ########.fr       */
+/*   Updated: 2026/06/01 15:02:36 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void	ft_printdlist(t_dlist **lst)
 	while (i)
 	{
 		ft_printf("%i (index %i)", *(int *)i->content, i->index);
-		if (i->next)
+		if (i->next && i->next->prev == i)
 			ft_printf(" <-> ");
 		i = i->next;
 	}

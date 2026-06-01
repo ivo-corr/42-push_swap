@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/31 07:58:20 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/31 09:28:58 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/06/01 15:04:55 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,6 @@ void	operate_list(t_dlist **stack_a, t_dlist **ops)
 	else
 		ft_printf("KO\n");
 	ft_clear_memory(stack_a, stack_b, ops);
-	exit(0);
 }
 
 int	read_ops(char buff[4], t_dlist **ops)
@@ -108,10 +107,7 @@ int	read_ops(char buff[4], t_dlist **ops)
 
 void	ft_clear_memory(t_dlist **stack_a, t_dlist **stack_b, t_dlist **ops)
 {
-	if (stack_a)
-		ft_dlstclear(stack_a, free);
-	if (stack_b)
-		ft_dlstclear(stack_b, free);
-	if (ops)
-		ft_dlstclear(ops, free);
+	ft_dlstclear(stack_a, free);
+	ft_dlstclear(stack_b, free);
+	ft_dlstclear(ops, free);
 }

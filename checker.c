@@ -3,16 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   checker.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/29 15:39:41 by icorrale          #+#    #+#             */
-/*   Updated: 2026/05/31 09:37:26 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/06/01 15:30:55 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-static t_dlist	**populate_stack(char **argv)
+static int	c_ft_duplicate_check(t_dlist **stack_a, int *nbr)
+{
+	t_dlist	*i;
+
+	i = *stack_a;
+	while (i)
+	{
+		if (*(int *)(i->content) == *nbr)
+			return (0);
+		i = i->next;
+	}
+	return (1);
+}
+
+static t_dlist	**populate_stack(char **argv, t_dlist **ops)
 {
 	int		i;
 	int		nbr;
@@ -25,16 +39,13 @@ static t_dlist	**populate_stack(char **argv)
 	while (argv[i])
 	{
 		if (!ft_integer_check(argv[i]))
-		{
-			ft_dlstclear(stack_a, free);
-			ft_error();
-			return (ft_clear_memory(stack_a, NULL, NULL), NULL);
-		}
+			return (ft_error(), ft_clear_memory(stack_a, NULL, ops), NULL);
 		nbr = ft_atoi(argv[i]);
-		ft_duplicate_check(stack_a, &nbr, argv);
+		if (!c_ft_duplicate_check(stack_a, &nbr))
+			return (ft_error(), ft_clear_memory(stack_a, NULL, ops), NULL);
 		node = ft_dlstnew(&nbr);
 		if (!node)
-			return (ft_clear_memory(stack_a, NULL, NULL), NULL);
+			return (ft_error(), ft_clear_memory(stack_a, NULL, ops), NULL);
 		ft_dlstadd_back(stack_a, node);
 		i++;
 	}
@@ -51,13 +62,11 @@ int	main(int argc, char **argv)
 		return (-1);
 	ops = malloc(sizeof(t_dlist *));
 	*ops = NULL;
-	// i am getting a memory leak only when i input [ra, sa, rra] for  1 3 2 but not in other cases
-	// also when duplicate_check fails we have double frees, and when ft_integer_check fails we have double frees
-	stack_a = populate_stack(argv);
-	if (!stack_a)
-		return (ft_clear_memory(stack_a, NULL, ops), -1);
+	stack_a = populate_stack(argv, ops);
+	if (!stack_a || !(*stack_a))
+		return (-1);
 	if (read_ops(buff, ops) == -1)
 		return (ft_clear_memory(stack_a, NULL, ops), -1);
 	operate_list(stack_a, ops);
-	ft_clear_memory(stack_a, NULL, ops);
+	return (0);
 }

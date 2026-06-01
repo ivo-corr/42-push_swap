@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_2.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icorrale <icorrale@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: drezan <drezan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 10:45:05 by drezan            #+#    #+#             */
-/*   Updated: 2026/05/31 08:18:30 by icorrale         ###   ########.fr       */
+/*   Updated: 2026/06/01 15:02:12 by drezan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ void	rr_stack(t_dlist **lst, char c, struct s_opcount *operations)
 	last->next = first;
 	first->prev = last;
 	last->prev->next = NULL;
+	last->prev = NULL;
 	(*lst) = last;
-	(*lst)->prev = NULL;
 	if (operations && c == 'a')
 	{
 		if (operations && (*operations).bench == 0)
